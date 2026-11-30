@@ -4,6 +4,7 @@
   "descricao": "Atrair, organizar e personalizar. Tráfego pago, Sistema Anive e sistemas sob medida, de Maringá para todo o Brasil.",
   "logo": { "src": "/assets/marca/valentis-solutions-escuro.svg", "largura": 939, "altura": 441, "alt": "Valentis Solutions" },
   "cidade": "Maringá, PR",
+  "placa": { "logo": { "src": "/assets/marca/valentis-solutions-claro.svg", "largura": 939, "altura": 441, "alt": "Valentis Solutions" } },
   "contato": {
     "nome": "Valentis Solutions",
     "empresa": "Valentis Solutions",
