@@ -22,3 +22,4 @@ logs/
 # Manus internal metadata
 .manus/
 .manus-logs/
+__pycache__/

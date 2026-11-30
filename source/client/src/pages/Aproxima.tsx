@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Check, ListChecks, MessageCircle, PackageCheck, QrCode, RefreshCw, Send, ShieldCheck, Smartphone, Truck, UserPlus } from "lucide-react";
 import { CheckLine, Footer, Header } from "@/components/MarketingLayout";
 import { trackLeadEvent, whatsappUrl } from "@/lib/leadIntegration";
-import { APROXIMA_AJUSTE, APROXIMA_EXEMPLO, APROXIMA_PLANOS, comprarUrl, precoBRL, precoDe, useLinksVenda } from "@/lib/aproxima";
+import { APROXIMA_AJUSTE, APROXIMA_EXEMPLO, APROXIMA_PLACAS, APROXIMA_PLACA_ADICIONAL, APROXIMA_PLACA_PRAZO, APROXIMA_PLANOS, comprarUrl, precoBRL, precoDe, useLinksVenda } from "@/lib/aproxima";
 
 const passos = [
   { icon: Send, title: "Você compra e manda seus dados", text: "Depois do pagamento, envie pelo WhatsApp seu logo ou foto, WhatsApp, serviços e links." },
@@ -31,6 +31,10 @@ const faq = [
   { q: "Preciso instalar algum aplicativo?", a: "Não. Nem você nem o seu cliente. A página abre no navegador do celular." },
   { q: "Funciona com capinha?", a: "Sim. O adesivo é anti-metal: vai colado na parte de trás da capinha e funciona inclusive em capas com ímã." },
   { q: "Como é a entrega?", a: "Em Maringá e Sarandi, entregamos em mãos e gravamos o adesivo na sua frente. Para outras cidades, enviamos pelos Correios com frete incluso." },
+  { q: "Como funciona a placa de entrada?", a: "É uma placa A4 com a logomarca da sua empresa, uma etiqueta NFC e um QR code que abrem a mesma página de contato. Você fixa na recepção, na porta ou no balcão, e o cliente aproxima o celular sem baixar nada." },
+  { q: "Qual o prazo da placa?", a: `Contamos ${APROXIMA_PLACA_PRAZO} entre a confirmação do pagamento e a entrega, já com a sua aprovação da arte. A página fica no ar antes, em até 2 dias úteis.` },
+  { q: "Que arquivo da logomarca devo enviar?", a: "O ideal é vetorial (SVG, PDF ou AI). Se só tiver imagem, envie PNG com pelo menos 1.500 pixels de largura e fundo transparente. Mandamos a prévia da placa antes de produzir." },
+  { q: "A placa funciona em porta de vidro ou parede de metal?", a: "Funciona em parede, porta de madeira ou vidro. Se a superfície for de metal, avise no pedido: usamos uma etiqueta anti-metal, sem custo extra." },
   { q: "E se eu me arrepender?", a: "Você tem 7 dias depois de receber para desistir, com reembolso total. Se o adesivo apresentar defeito em até 12 meses, trocamos sem custo." },
   { q: "Quais formas de pagamento?", a: "Pix, boleto ou cartão, na página de pagamento segura. Para equipes maiores que 5 pessoas, fale com a gente pelo WhatsApp." },
 ];
@@ -71,6 +75,7 @@ export default function Aproxima() {
                 <li><Check size={15} />Página no ar em até 2 dias úteis</li>
                 <li><Check size={15} />7 dias para desistir</li>
               </ul>
+              <p className="mt-4 text-sm text-[#5c566d]">Precisa para a entrada do seu negócio? <button type="button" className="font-bold text-[#315EFA] underline-offset-4 hover:underline" onClick={() => irPara("placa")}>Veja a placa A4 com NFC e QR code</button>.</p>
             </div>
             <figure className="aprox-visual" aria-label="Exemplo de página aberta no celular">
               <div className="aprox-celular">
@@ -109,6 +114,31 @@ export default function Aproxima() {
           <p className="mt-6 text-sm text-[#69647a]">Equipe com mais de 5 pessoas? <a className="font-bold text-[#315EFA] underline-offset-4 hover:underline" href={whatsappUrl("Olá! Quero o Aproxima para uma equipe com mais de 5 pessoas.")} target="_blank" rel="noopener noreferrer">Peça um orçamento pelo WhatsApp</a>.</p>
         </div></section>
 
+        <section id="placa" className="section-pad bg-white scroll-mt-20"><div className="container">
+          <div className="section-intro"><div><p className="eyebrow"><span className="eyebrow-dot" />Placa de entrada</p><h2 className="section-title mt-3">A recepção também <span className="gradient-text">conecta com um toque.</span></h2></div><p className="section-lead">Uma placa A4 com a sua logomarca, NFC e QR code. O cliente encosta o celular e abre a página da sua empresa.</p></div>
+          <div className="aprox-placa mt-8">
+            <figure className="aprox-placa-arte">
+              <img src="/assets/aproxima/placa-exemplo.svg" width={794} height={1123} loading="lazy" alt="Placa A4 com a logomarca da empresa, círculo para aproximar o celular e QR code" />
+              <figcaption>Exemplo de arte. A sua leva a sua logomarca e o seu link.</figcaption>
+            </figure>
+            <div className="min-w-0">
+              <div className="aprox-planos aprox-planos-2">
+                {APROXIMA_PLACAS.map(plano => (
+                  <article key={plano.id} className={`aprox-plano ${plano.destaque ? "aprox-plano-destaque" : ""}`}>
+                    {plano.destaque && <span className="aprox-selo">{plano.destaque}</span>}
+                    <h3>{plano.nome}</h3>
+                    <p className="aprox-resumo">{plano.resumo}</p>
+                    <p className="aprox-preco"><strong>{precoBRL(precoDe(plano, links))}</strong><span>pagamento único</span></p>
+                    <ul>{plano.itens.map(i => <CheckLine key={i}>{i}</CheckLine>)}</ul>
+                    <a className="button button-primary aprox-comprar" href={comprarUrl(plano, links)} target="_blank" rel="noopener noreferrer" onClick={() => trackLeadEvent(`aproxima_comprar_${plano.id}`)}>Pedir minha placa <ArrowRight size={17} /></a>
+                  </article>
+                ))}
+              </div>
+              <p className="aprox-placa-extra">Prazo de {APROXIMA_PLACA_PRAZO} com a sua aprovação da arte. Já tem o Aproxima e quer outra placa na mesma página? <a className="font-bold text-[#315EFA] underline-offset-4 hover:underline" href={comprarUrl(APROXIMA_PLACA_ADICIONAL, links)} target="_blank" rel="noopener noreferrer" onClick={() => trackLeadEvent("aproxima_comprar_placa_adicional")}>Placa adicional por {precoBRL(precoDe(APROXIMA_PLACA_ADICIONAL, links))}</a>.</p>
+            </div>
+          </div>
+        </div></section>
+
         <section className="section-pad bg-white"><div className="container grid gap-6 lg:grid-cols-2 lg:items-start">
           <div className="min-w-0">
             <p className="eyebrow"><span className="eyebrow-dot" />Compatibilidade</p>
@@ -121,7 +151,7 @@ export default function Aproxima() {
               <li><Truck size={20} /><div><strong>Maringá e Sarandi</strong><span>Entrega em mãos, com o adesivo gravado na sua frente.</span></div></li>
               <li><Send size={20} /><div><strong>Outras cidades</strong><span>Envio pelos Correios, com frete incluso.</span></div></li>
               <li><ShieldCheck size={20} /><div><strong>7 dias para desistir</strong><span>Reembolso total, sem burocracia.</span></div></li>
-              <li><RefreshCw size={20} /><div><strong>12 meses de garantia no adesivo</strong><span>Com defeito, trocamos sem custo.</span></div></li>
+              <li><RefreshCw size={20} /><div><strong>12 meses de garantia no adesivo e na placa</strong><span>Com defeito, trocamos sem custo.</span></div></li>
             </ul>
           </div>
         </div></section>
