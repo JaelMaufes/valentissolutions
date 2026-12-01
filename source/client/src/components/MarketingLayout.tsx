@@ -53,7 +53,7 @@ export function Header() {
             <a href={ANILLE_URL}><img src="/assets/anive/anive-logo-branco.svg" width={808} height={280} alt="Sistema Anive" /><span>Empresas de serviço: do funil ao lucro, com teste grátis</span></a>
             <a href={ANIVE_BOX_URL}><img src="/assets/anive/anive-box-branco.svg" width={1219} height={280} alt="Anive Box" /><span>Boxes, academias e estúdios</span></a>
             <a href={ANIVE_IMOB_URL}><img src="/assets/anive/anive-imob-branco.svg" width={1240} height={280} alt="Anive Imob" /><span>Imobiliárias e corretores</span></a>
-            <a href={ANIVE_ESCOLA_URL}><img src="/assets/anive/anive-escola-branco.svg" width={1530} height={280} alt="Anive Escola" /><span>Escolas de música, bandas e projetos</span></a>
+            <a href={ANIVE_ESCOLA_URL}><img src="/assets/anive/anive-escola-branco.svg" width={1530} height={280} alt="Anive Escola" /><span>Escolas, bandas e projetos sociais</span></a>
             <a href={ANIVE_VISTORIA_URL}><img src="/assets/anive/anive-vistoria-branco.svg" width={1530} height={280} alt="Anive Vistoria" /><span>Vistoria de imóveis com IA <em>Novo</em></span></a>
           </div>
         </details>
