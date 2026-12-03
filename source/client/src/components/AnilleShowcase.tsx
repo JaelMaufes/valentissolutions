@@ -42,7 +42,7 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
           </ul>
           <p className="anive-edicoes-titulo">Edições do Anive por nicho</p>
           <a className="anive-box-faixa" href={ANIVE_BOX_URL}>
-            <img className="anive-box-faixa-logo" src="/assets/anive/anive-box-branco.svg" width="1219" height="280" alt="Anive Box" /><span>para boxes, academias e estúdios: aulas e check-in, app do aluno, WOD e cobrança recorrente.</span>
+            <img className="anive-box-faixa-logo" src="/assets/anive/anive-box-branco.svg" width="1219" height="280" alt="Anive Box" /><span>para boxes, academias e estúdios: aulas e check-in, app do aluno, cronômetro na TV, venda no balcão com o Anive Pay e cobrança recorrente.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
           <a className="anive-box-faixa anive-imob-faixa" href={ANIVE_IMOB_URL}>
