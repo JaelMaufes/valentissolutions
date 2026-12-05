@@ -2,7 +2,7 @@ import { ArrowRight, Building2, Code2, Compass, Dumbbell, Layers3, MessageCircle
 import { Link } from "wouter";
 import { Footer, Header, CheckLine, whatsappUrl } from "@/components/MarketingLayout";
 import BrandHub from "@/components/BrandHub";
-import AnilleShowcase, { ANILLE_URL, ANIVE_BOX_URL, ANIVE_ESCOLA_URL, ANIVE_IMOB_URL, ANIVE_VISTORIA_URL } from "@/components/AnilleShowcase";
+import AnilleShowcase, { ANILLE_URL, ANIVE_SERVICOS_URL, ANIVE_BOX_URL, ANIVE_ESCOLA_URL, ANIVE_IMOB_URL, ANIVE_VISTORIA_URL } from "@/components/AnilleShowcase";
 
 type Front = { eyebrow: string; title: string; description: string; href: string; icon: typeof Target; tone: string; label: string; externo?: boolean };
 
@@ -20,7 +20,7 @@ const fronts: Front[] = [
     eyebrow: "Organização · produto próprio",
     title: "Sistema Anive",
     description: "Gestão por assinatura para empresas de serviço: leads, contratos, cobrança, nota fiscal, ordens de serviço e o lucro de cada cliente.",
-    href: ANILLE_URL,
+    href: ANIVE_SERVICOS_URL,
     externo: true,
     icon: Layers3,
     tone: "front-card-anille",
@@ -61,7 +61,7 @@ export default function Home() {
               <h1 className="display-title hero-title-home max-w-4xl">Soluções para <span className="gradient-text">atrair, organizar e crescer.</span></h1>
               <p className="hero-escolha mt-8">Escolha pelo seu negócio</p>
               <nav className="hero-portas mt-3" aria-label="Escolha pelo seu tipo de negócio">
-                <a className="hero-porta porta-anive" href={ANILLE_URL}><Layers3 size={20} aria-hidden="true" /><span><strong>Empresa de serviço</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="hero-porta porta-anive" href={ANIVE_SERVICOS_URL}><Layers3 size={20} aria-hidden="true" /><span><strong>Empresa de serviço</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
                 <a className="hero-porta porta-box" href={ANIVE_BOX_URL}><Dumbbell size={20} aria-hidden="true" /><span><strong>Box ou academia</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
                 <a className="hero-porta porta-imob" href={ANIVE_IMOB_URL}><Building2 size={20} aria-hidden="true" /><span><strong>Imobiliária</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
                 <a className="hero-porta porta-escola" href={ANIVE_ESCOLA_URL}><Music size={20} aria-hidden="true" /><span><strong>Escola ou projeto social</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
