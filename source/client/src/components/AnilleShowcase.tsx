@@ -4,6 +4,8 @@ import { ArrowRight, Check } from "lucide-react";
    da marca Anive (canvas "Logo Anive"): noite #07051A, símbolo cubo-A, Outfit nos
    títulos e o descritor em Noto Serif. Telas com dados fictícios (Studio Exemplo). */
 export const ANILLE_URL = "https://anive.sovalentis.com";
+// Anive para empresas de serviço (05/12: o Início do portal passou a apresentar todas as edições)
+export const ANIVE_SERVICOS_URL = "https://anive.sovalentis.com/servicos/";
 export const ANILLE_TESTE_URL = "https://painel.sovalentis.com/?cadastro&plano=essencial";
 export const ANIVE_BOX_URL = "https://anive.sovalentis.com/box/";
 export const ANIVE_BOX_TESTE_URL = "https://painel.sovalentis.com/?cadastro=box&plano=box_pro";
