@@ -25,7 +25,7 @@ const compat = [
   { titulo: "Qualquer celular", texto: "Pelo QR code, com a câmera." },
 ];
 
-const faq = [
+export const faq = [
   { q: "Tem mensalidade?", a: "Não. Você paga uma vez e a página fica no ar, sem cobrança mensal." },
   { q: "Posso mudar a página depois?", a: `Sim. O primeiro ajuste nos 30 dias seguintes à entrega é grátis. Depois, cada alteração custa ${precoBRL(APROXIMA_AJUSTE)}.` },
   { q: "Preciso instalar algum aplicativo?", a: "Não. Nem você nem o seu cliente. A página abre no navegador do celular." },
@@ -46,12 +46,6 @@ function irPara(id: string) {
 }
 
 export default function Aproxima() {
-  useEffect(() => {
-    const anterior = document.title;
-    document.title = "Aproxima: cartão de visita por aproximação (NFC) — Valentis Solutions";
-    return () => { document.title = anterior; };
-  }, []);
-
   const individual = APROXIMA_PLANOS[0];
   const links = useLinksVenda();
 
