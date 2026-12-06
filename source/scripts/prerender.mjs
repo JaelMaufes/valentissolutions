@@ -43,7 +43,9 @@ for (const rota of rotas) {
   writeFileSync(destino, pagina(rota));
   geradas.push(rota.caminho);
 }
-writeFileSync(join(PUBLICO, "404.html"), pagina(naoEncontrada));
+// Endereço antigo com barra no fim (/trafego-pago/, de antes da pré-renderização): o 404 manda para o endereço sem a barra.
+const semBarra = `<script>(function(){var p=location.pathname;if(p.length>1&&p.slice(-1)==="/"){location.replace(p.replace(/[/]+$/,"")+location.search+location.hash);}})();</script>`;
+writeFileSync(join(PUBLICO, "404.html"), pagina(naoEncontrada).replace("</head>", `    ${semBarra}\n  </head>`));
 
 const hoje = new Date().toISOString().slice(0, 10);
 const noMapa = rotas.filter((r) => !r.semIndice);
