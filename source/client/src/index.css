@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+
+/* Fontes servidas pelo próprio site (OFL, public/assets/fontes/OFL.txt): sem Google Fonts, carregamento mais rápido no celular. */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url(/assets/fontes/dm-sans-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/assets/fontes/outfit-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Noto Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fontes/noto-serif-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @custom-variant dark (&:is(.dark *));
 @theme inline { --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px); --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-border: var(--border); --color-ring: var(--ring); }
 :root { --radius: .8rem; --background: oklch(0.99 0.004 286); --foreground: oklch(0.2 0.025 286); --card: oklch(1 0 0); --card-foreground: oklch(0.2 0.025 286); --primary: #315EFA; --primary-foreground: #fff; --border: #e8e3f2; --ring: #6A19F9; }
@@ -94,9 +99,9 @@
   .image-subhero { position: relative; isolation: isolate; overflow: hidden; }
   .image-subhero::before { content: ""; position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: .20; }
   .image-subhero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(243,240,252,.98) 0%, rgba(243,240,252,.91) 42%, rgba(243,240,252,.72) 100%); }
-  .image-subhero-acquisition::before { background-image: url('/assets/valentis-acquisition.jpg'); }
-  .image-subhero-systems::before { background-image: url('/assets/valentis-systems.jpg'); }
-  .image-subhero-strategy::before { background-image: url('/assets/valentis-strategy.jpg'); }
+  .image-subhero-acquisition::before { background-image: url('/assets/valentis-acquisition.webp'); }
+  .image-subhero-systems::before { background-image: url('/assets/valentis-systems.webp'); }
+  .image-subhero-strategy::before { background-image: url('/assets/valentis-strategy.webp'); }
   .image-subhero .display-title, .image-subhero .hero-copy { text-shadow: 0 1px 18px rgba(255,255,255,.45); }
   @media (max-width: 640px) {
     .image-subhero::before { opacity: .15; background-position: 62% center; }
@@ -110,9 +115,9 @@
   .image-subhero::before { content: ""; position: absolute; inset: 0; z-index: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: .28; }
   .image-subhero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(243,240,252,.88) 0%, rgba(243,240,252,.75) 42%, rgba(243,240,252,.52) 100%); }
   .image-subhero > .container { position: relative; z-index: 2; }
-  .image-subhero-acquisition::before { background-image: url('/assets/valentis-acquisition.jpg'); }
-  .image-subhero-systems::before { background-image: url('/assets/valentis-systems.jpg'); }
-  .image-subhero-strategy::before { background-image: url('/assets/valentis-strategy.jpg'); }
+  .image-subhero-acquisition::before { background-image: url('/assets/valentis-acquisition.webp'); }
+  .image-subhero-systems::before { background-image: url('/assets/valentis-systems.webp'); }
+  .image-subhero-strategy::before { background-image: url('/assets/valentis-strategy.webp'); }
   .image-subhero .display-title, .image-subhero .hero-copy { text-shadow: 0 1px 18px rgba(255,255,255,.45); }
   @media (max-width: 640px) {
     .image-subhero::before { opacity: .22; background-position: 62% center; }

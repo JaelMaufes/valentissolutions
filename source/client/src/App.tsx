@@ -8,6 +8,8 @@ import TrafegoPago from "@/pages/TrafegoPago";
 import Systems from "@/pages/Systems";
 import About from "@/pages/About";
 import Aproxima from "@/pages/Aproxima";
+import Regiao from "@/pages/Regiao";
+import { rotaDe, SITE } from "@/lib/seo";
 import { Privacy, Terms } from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
 import { Toaster } from "@/components/ui/sonner";
@@ -22,10 +24,29 @@ function ScrollToTop() {
   return null;
 }
 
+// Título, descrição e endereço canônico de cada página também na navegação dentro do site
+// (o HTML de cada página já sai com eles da pré-renderização).
+function useSeo() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const rota = rotaDe(location);
+    const meta = (seletor: string, atributo: string, valor: string) => { const el = document.head.querySelector(seletor); if (el) el.setAttribute(atributo, valor); };
+    document.title = rota.titulo;
+    meta('meta[name="description"]', "content", rota.descricao);
+    meta('meta[property="og:title"]', "content", rota.titulo);
+    meta('meta[property="og:description"]', "content", rota.descricao);
+    meta('meta[property="og:url"]', "content", SITE + (rota.caminho === "/" ? "/" : rota.caminho));
+    meta('link[rel="canonical"]', "href", SITE + (rota.caminho === "/" ? "/" : rota.caminho));
+  }, [location]);
+}
+
+function Seo() { useSeo(); return null; }
+
 function Router() {
   return (
     <WouterRouter>
       <ScrollToTop />
+      <Seo />
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/trafego-pago" component={TrafegoPago} />
@@ -35,6 +56,7 @@ function Router() {
         <Route path="/sistemas" component={Systems} />
         <Route path="/sobre" component={About} />
         <Route path="/aproxima" component={Aproxima} />
+        <Route path="/maringa-e-regiao" component={Regiao} />
         <Route path="/privacidade" component={Privacy} />
         <Route path="/termos" component={Terms} />
         <Route path="/404" component={NotFound} />

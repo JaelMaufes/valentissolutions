@@ -63,23 +63,24 @@ jobs:
           test -f "$artifact_dir/sitemap.xml"
           test -f "$artifact_dir/valentis-icon.png"
 
-          cp "$artifact_dir/index.html" "$artifact_dir/404.html"
-
-          routes=(trafego-pago diagnostico servicos planos sistemas sobre privacidade termos aproxima)
+          # Cada página sai pré-renderizada pelo build (scripts/prerender.mjs): <rota>.html com título,
+          # descrição, endereço canônico e conteúdo próprios; 404.html com noindex.
+          test -f "$artifact_dir/404.html"
+          grep -q 'name="robots" content="noindex"' "$artifact_dir/404.html"
+          routes=(trafego-pago servicos planos sistemas sobre privacidade termos aproxima maringa-e-regiao)
+          html_files=("$artifact_dir/index.html" "$artifact_dir/404.html" "$artifact_dir/diagnostico.html")
           for route in "${routes[@]}"; do
-            mkdir -p "$artifact_dir/$route"
-            cp "$artifact_dir/index.html" "$artifact_dir/$route/index.html"
+            f="$artifact_dir/$route.html"
+            test -f "$f"
+            grep -q "<link rel=\"canonical\" href=\"https://sovalentis.com/$route\" />" "$f"
+            grep -q "<loc>https://sovalentis.com/$route</loc>" "$artifact_dir/sitemap.xml"
+            html_files+=("$f")
           done
-
-          html_files=(
-            "$artifact_dir/index.html"
-            "$artifact_dir/404.html"
-          )
-          for route in "${routes[@]}"; do
-            html_files+=("$artifact_dir/$route/index.html")
-          done
+          grep -q '<link rel="canonical" href="https://sovalentis.com/" />' "$artifact_dir/index.html"
+          test "$(grep -o '<title>[^<]*</title>' "${html_files[@]}" | cut -d: -f2- | sort -u | wc -l)" = "${#html_files[@]}"
 
           for html in "${html_files[@]}"; do
+            grep -q '<div id="root"><' "$html" || { [ "$html" = "$artifact_dir/diagnostico.html" ] || { echo "Página sem pré-renderização: $html"; exit 1; }; }
             refs=$(grep -oE 'assets/[^" ]+\.(css|js|png|jpg|jpeg|svg|webp)' "$html" | sort -u || true)
             test -n "$refs"
             while IFS= read -r ref; do
@@ -91,22 +92,10 @@ jobs:
             fi
           done
 
-          for route in "${routes[@]}"; do
-            cmp "$artifact_dir/index.html" "$artifact_dir/$route/index.html"
-          done
-
           if grep -RIlE '(^|["'"'"' =])(/tmp/|source/|node_modules/)' "$artifact_dir" --include='*.html'; then
             echo "Forbidden runtime path reference found in HTML"
             exit 1
           fi
-
-          index_refs=$(grep -oE 'assets/[^" ]+\.(css|js|png|jpg|jpeg|svg|webp)' "$artifact_dir/index.html" | sort -u)
-          fallback_refs=$(grep -oE 'assets/[^" ]+\.(css|js|png|jpg|jpeg|svg|webp)' "$artifact_dir/404.html" | sort -u)
-          test "$index_refs" = "$fallback_refs"
-          for route in "${routes[@]}"; do
-            route_refs=$(grep -oE 'assets/[^" ]+\.(css|js|png|jpg|jpeg|svg|webp)' "$artifact_dir/$route/index.html" | sort -u)
-            test "$index_refs" = "$route_refs"
-          done
 
           if grep -RIlE 'index-(AqihDZYy|CSpmFGGp)\.(css|js)' "$artifact_dir"; then
             echo "Legacy bundle reference found"
@@ -124,7 +113,7 @@ jobs:
           fi
 
           # c/: endereço antigo do cartão da Valentis Solutions, só redireciona para c.sovalentis.com
-          test "$(find "$artifact_dir" -type f -name 'index.html' -not -path "$artifact_dir/c/*" | wc -l)" = "10"
+          test "$(find "$artifact_dir" -type f -name 'index.html' -not -path "$artifact_dir/c/*" | wc -l)" = "1"
           test "$(find "$artifact_dir" -type f -name '404.html' | wc -l)" = "1"
           ! find "$artifact_dir" -type d \( -name node_modules -o -name dist \) -print -quit | grep -q .
           echo "Validated artifact: $artifact_dir"
