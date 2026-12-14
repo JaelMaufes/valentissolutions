@@ -4,6 +4,8 @@ import { ArrowRight, Check } from "lucide-react";
    da marca Anive (canvas "Logo Anive"): noite #061029, símbolo cubo-A, Outfit nos
    títulos e o descritor em Noto Serif. Telas com dados fictícios (Studio Exemplo). */
 export const ANILLE_URL = "https://anive.sovalentis.com";
+// Anive para empresas de serviço (05/12: o Início do portal passou a apresentar todas as edições)
+export const ANIVE_SERVICOS_URL = "https://anive.sovalentis.com/servicos/";
 export const ANILLE_TESTE_URL = "https://painel.sovalentis.com/?cadastro&plano=essencial";
 export const ANIVE_BOX_URL = "https://anive.sovalentis.com/box/";
 export const ANIVE_BOX_TESTE_URL = "https://painel.sovalentis.com/?cadastro=box&plano=box_pro";
@@ -17,7 +19,7 @@ const destaques = [
   "No computador e no celular",
 ];
 
-const modulos = ["Leads e funil", "Contratos e cobranças", "Nota fiscal de serviço", "Contas a pagar e fluxo de caixa", "Projetos e ordens de serviço", "Lucro por cliente"];
+const modulos = ["Leads e funil", "Contratos e cobranças", "Nota fiscal de serviço", "Contas a pagar e fluxo de caixa", "Orçamentos, OS e agenda", "Projetos e lucro por cliente"];
 
 export default function AnilleShowcase({ id = "anille", compacto = false }: { id?: string; compacto?: boolean }) {
   return (
@@ -42,15 +44,15 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
           </ul>
           <p className="anive-edicoes-titulo">Edições do Anive por nicho</p>
           <a className="anive-box-faixa" href={ANIVE_BOX_URL}>
-            <img className="anive-box-faixa-logo" src="/assets/anive/anive-box-branco.svg" width="1219" height="280" alt="Anive Box" /><span>para boxes, academias e estúdios: aulas e check-in, app do aluno e cobrança recorrente.</span>
+            <img className="anive-box-faixa-logo" src="/assets/anive/anive-box-branco.svg" width="1219" height="280" alt="Anive Box" /><span>para boxes, academias e estúdios: aulas e check-in, app do aluno, cronômetro na TV, venda no balcão com o Anive Pay e cobrança recorrente.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
           <a className="anive-box-faixa anive-imob-faixa" href={ANIVE_IMOB_URL}>
-            <img className="anive-box-faixa-logo" src="/assets/anive/anive-imob-branco.svg" width="1240" height="280" alt="Anive Imob" /><span>para imobiliárias e corretores: cobrança do aluguel, repasse ao proprietário por Pix, vendas e comissões.</span>
+            <img className="anive-box-faixa-logo" src="/assets/anive/anive-imob-branco.svg" width="1240" height="280" alt="Anive Imob" /><span>para imobiliárias e corretores: cobrança do aluguel, repasse por Pix, seguro incêndio, notas do mês, vendas e comissões.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
           <a className="anive-box-faixa anive-escola-faixa" href={ANIVE_ESCOLA_URL}>
-            <img className="anive-box-faixa-logo" src="/assets/anive/anive-escola-branco.svg" width="1530" height="280" alt="Anive Escola" /><span>para escolas de música e de dança, bandas e projetos sociais: chamada, partituras por naipe, instrumentos e prestação de contas.</span>
+            <img className="anive-box-faixa-logo" src="/assets/anive/anive-escola-branco.svg" width="1530" height="280" alt="Anive Escola" /><span>para escolas, bandas e projetos sociais: chamada, horário fixo com substituição de professores, documentos assinados pelo app e projetos incentivados.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
           <a className="anive-box-faixa anive-vistoria-faixa" href={ANIVE_VISTORIA_URL}>

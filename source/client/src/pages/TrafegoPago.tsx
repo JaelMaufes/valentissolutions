@@ -45,7 +45,7 @@ const included = [
   { icon: Users, title: "Atendimento direto", text: "Você fala com quem gerencia suas campanhas, sem repasse para equipe júnior." },
 ];
 
-const faq = [
+export const faq = [
   { q: "Preciso começar pelo Sprint de Validação?", a: "Não. Ele é indicado para quem quer testar antes de assumir um compromisso mensal. Se você já anuncia ou tem clareza do que precisa, podemos ir direto para a gestão mensal." },
   { q: "Em quanto tempo vejo resultado?", a: "Os primeiros 30 dias são de calibração, quando o algoritmo aprende com os dados. A otimização fica consistente a partir do 2º mês. Resultado pleno no primeiro mês não é realista com nenhum gestor sério." },
   { q: "A verba dos anúncios está incluída?", a: "Não. A verba de mídia é paga diretamente ao Google e à Meta, no seu cartão ou boleto. A gestão da Valentis Solutions é cobrada à parte, e você mantém o controle total do que é investido." },
@@ -68,11 +68,9 @@ function Anchor({ to, className, children }: { to: string; className: string; ch
 
 export default function TrafegoPago() {
   useEffect(() => {
-    const previous = document.title;
-    document.title = "Gestão de tráfego pago em Maringá — Valentis Solutions";
     const hash = window.location.hash.slice(1);
     const t = hash ? window.setTimeout(() => scrollToId(hash), 150) : undefined;
-    return () => { document.title = previous; if (t) window.clearTimeout(t); };
+    return () => { if (t) window.clearTimeout(t); };
   }, []);
 
   return (
