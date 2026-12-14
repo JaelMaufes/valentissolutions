@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 
 /* Apresentação do Sistema Anive no site da Valentis Solutions, na identidade visual
-   da marca Anive (canvas "Logo Anive"): noite #07051A, símbolo cubo-A, Outfit nos
+   da marca Anive (canvas "Logo Anive"): noite #061029, símbolo cubo-A, Outfit nos
    títulos e o descritor em Noto Serif. Telas com dados fictícios (Studio Exemplo). */
 export const ANILLE_URL = "https://anive.sovalentis.com";
 export const ANILLE_TESTE_URL = "https://painel.sovalentis.com/?cadastro&plano=essencial";

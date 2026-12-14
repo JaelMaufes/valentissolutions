@@ -78,7 +78,7 @@ def qr_svg(texto: str) -> str:
     lado = n + 2 * borda
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {lado} {lado}" shape-rendering="crispEdges" '
             f'role="img" aria-label="QR code de {e(texto)}"><rect width="{lado}" height="{lado}" fill="#fff"/>'
-            f'<path fill="#080417" d="{"".join(caminhos)}"/></svg>\n')
+            f'<path fill="#061029" d="{"".join(caminhos)}"/></svg>\n')
 
 
 def vcard(c: dict, url: str, nota: str) -> str:
@@ -106,7 +106,7 @@ def vcard(c: dict, url: str, nota: str) -> str:
 
 
 CSS = """
-:root{--noite:#080417;--noite2:#110b2e;--linha:rgba(255,255,255,.12);--texto:#f4f2ff;--suave:#b9b3d9;--azul:#315EFA;--ciano:#01D2F3;--magenta:#F500C6;--violeta:#6A19F9;
+:root{--noite:#061029;--noite2:#110b2e;--linha:rgba(255,255,255,.12);--texto:#f4f2ff;--suave:#b9b3d9;--azul:#315EFA;--ciano:#01D2F3;--magenta:#F500C6;--violeta:#6A19F9;
 --grad:linear-gradient(110deg,#315EFA 0%,#6A19F9 55%,#B414D6 100%);--moldura:linear-gradient(120deg,#F500C6,#6A19F9 45%,#3E4DF9 75%,#01D2F3);
 --f-texto:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--f-titulo:"Outfit","DM Sans",ui-sans-serif,system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -132,7 +132,7 @@ background:linear-gradient(160deg,#120b33,#0a0620) padding-box,var(--moldura) bo
 .acao.wa .ico{color:#1aa65a}
 .acao:active,.salvar:active,.servico:active{transform:scale(.985)}
 .rotulo{margin:6px 2px -4px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ciano)}
-.anille{display:block;padding:20px;border-radius:20px;border:1.5px solid transparent;background:linear-gradient(#07051A,#07051A) padding-box,linear-gradient(120deg,#FF2FD2,#6A1BFF 50%,#00E5FF) border-box}
+.anille{display:block;padding:20px;border-radius:20px;border:1.5px solid transparent;background:linear-gradient(#061029,#061029) padding-box,linear-gradient(120deg,#FF2FD2,#6A1BFF 50%,#00E5FF) border-box}
 .anille img{height:34px;width:auto}
 .anille .r{margin:14px 0 0;font:400 .7rem/1.3 "Noto Serif",Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:#19D3F0}
 .anille h2{margin:8px 0 0;font:600 1.35rem/1.15 var(--f-titulo);letter-spacing:-.03em;color:#fff}
@@ -247,7 +247,7 @@ def pagina(d: dict) -> tuple[str, str]:
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#080417">
+<meta name="theme-color" content="#061029">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{e(titulo)}">
