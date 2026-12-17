@@ -100,7 +100,12 @@ export const ROTAS: Rota[] = [
   {
     caminho: "/privacidade",
     titulo: "Política de Privacidade | Valentis Solutions",
-    descricao: "Como a Valentis Solutions trata os dados pessoais de quem visita o site, pede diagnóstico ou fala pelo WhatsApp, de acordo com a LGPD.",
+    descricao: "Como a Valentis Solutions e o Sistema Anive tratam dados pessoais, inclusive WhatsApp e inteligência artificial, de acordo com a LGPD.",
+  },
+  {
+    caminho: "/exclusao-de-dados",
+    titulo: "Exclusão de dados | Valentis Solutions",
+    descricao: "Como pedir a exclusão dos seus dados pessoais na Valentis Solutions e no Sistema Anive, prazos de resposta e dados que podem ser mantidos por obrigação legal.",
   },
   {
     caminho: "/termos",

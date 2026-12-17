@@ -10,7 +10,7 @@ import About from "@/pages/About";
 import Aproxima from "@/pages/Aproxima";
 import Regiao from "@/pages/Regiao";
 import { rotaDe, SITE } from "@/lib/seo";
-import { Privacy, Terms } from "@/pages/Legal";
+import { DataDeletion, Privacy, Terms } from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -59,6 +59,7 @@ function Router() {
         <Route path="/maringa-e-regiao" component={Regiao} />
         <Route path="/privacidade" component={Privacy} />
         <Route path="/termos" component={Terms} />
+        <Route path="/exclusao-de-dados" component={DataDeletion} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
