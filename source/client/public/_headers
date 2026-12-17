@@ -1,10 +1,13 @@
 # Cabeçalhos do sovalentis.com no Cloudflare Pages (o GitHub Pages não permitia).
-# A política de conteúdo completa começa em "só relatório" (Report-Only): mostra no console do navegador o que
-# seria barrado, sem quebrar o Google Ads nem o formulário. Depois de 1 a 2 semanas sem avisos, troque o nome para
-# Content-Security-Policy (assunto seguranca).
+# CSP completa aplicada em 17/12/2026: ela ficou em Report-Only desde novembro, além do prazo de 1 a 2 semanas
+# combinado para conferir avisos no console. As origens abaixo são as que o site usa: Google Ads/Analytics,
+# Cloudflare Insights, fontes do Google, formulário (StaticForms), Aproxima (Supabase) e a página de apuração
+# (placardovoto e rss2json). 'unsafe-inline' em script/style já existia na política em relatório e continua
+# necessário: index.html tem script anti-moldura e configuração do gtag inline, a apuração tem script/style
+# inline e o React usa style inline. Sem 'unsafe-eval'. Se algo quebrar, rollback é voltar esta linha para
+# Content-Security-Policy-Report-Only e restaurar a CSP parcial (assunto seguranca).
 /*
-  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.staticforms.dev https://tfrfatehckwpctypdudt.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com https://td.doubleclick.net; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.staticforms.dev https://tfrfatehckwpctypdudt.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://cloudflareinsights.com https://placardovoto.com https://api.rss2json.com; frame-src https://www.googletagmanager.com https://td.doubleclick.net; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
