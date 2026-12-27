@@ -1,0 +1,1 @@
+{"exclude":[],"include":["/.env","/.env.local","/.env.production","/.git/config","/.git/HEAD","/.aws/credentials","/.ssh/id_rsa","/.svn/entries","/wp-login.php","/wp-config.php","/wp-admin","/wp-admin/*","/xmlrpc.php","/phpinfo.php","/config.php","/backup.zip","/backup.sql","/backup.tar.gz","/db.sql","/dump.sql","/actuator/env"],"version":1}
