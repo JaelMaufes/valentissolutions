@@ -50,7 +50,7 @@ export default function Aproxima() {
   const links = useLinksVenda();
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#23202e]">
+    <div className="min-h-screen bg-[#fbfaff] text-[#20242e]">
       <Header />
       <main className="lp-trafego lp-aproxima">
         <section className="hero-section relative overflow-hidden">
@@ -69,7 +69,7 @@ export default function Aproxima() {
                 <li><Check size={15} />Página no ar em até 2 dias úteis</li>
                 <li><Check size={15} />7 dias para desistir</li>
               </ul>
-              <p className="mt-4 text-sm text-[#5c566d]">Precisa para a entrada do seu negócio? <button type="button" className="font-bold text-[#315EFA] underline-offset-4 hover:underline" onClick={() => irPara("placa")}>Veja a placa A4 com NFC e QR code</button>.</p>
+              <p className="mt-4 text-sm text-[#565d6d]">Precisa para a entrada do seu negócio? <button type="button" className="font-bold text-[#315EFA] underline-offset-4 hover:underline" onClick={() => irPara("placa")}>Veja a placa A4 com NFC e QR code</button>.</p>
             </div>
             <figure className="aprox-visual" aria-label="Exemplo de página aberta no celular">
               <div className="aprox-celular">
@@ -105,7 +105,7 @@ export default function Aproxima() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm text-[#69647a]">Equipe com mais de 5 pessoas? <a className="font-bold text-[#315EFA] underline-offset-4 hover:underline" href={whatsappUrl("Olá! Quero o Aproxima para uma equipe com mais de 5 pessoas.")} target="_blank" rel="noopener noreferrer">Peça um orçamento pelo WhatsApp</a>.</p>
+          <p className="mt-6 text-sm text-[#646b7a]">Equipe com mais de 5 pessoas? <a className="font-bold text-[#315EFA] underline-offset-4 hover:underline" href={whatsappUrl("Olá! Quero o Aproxima para uma equipe com mais de 5 pessoas.")} target="_blank" rel="noopener noreferrer">Peça um orçamento pelo WhatsApp</a>.</p>
         </div></section>
 
         <section id="placa" className="section-pad bg-white scroll-mt-20"><div className="container">
@@ -153,7 +153,7 @@ export default function Aproxima() {
         <section className="section-pad bg-[#f3f0fc]"><div className="container max-w-4xl">
           <p className="eyebrow"><span className="eyebrow-dot" />Perguntas frequentes</p>
           <h2 className="section-title mt-3">Antes de <span className="gradient-text">comprar.</span></h2>
-          <div className="mt-7 grid gap-2.5">{faq.map(({ q, a }) => <details key={q} className="group rounded-2xl border border-[#ece7f8] bg-[#fbfaff] px-5 py-4 open:bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#2c2640]">{q}<span className="text-xl leading-none text-[#6A19F9] transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-sm leading-7 text-[#5c566d]">{a}</p></details>)}</div>
+          <div className="mt-7 grid gap-2.5">{faq.map(({ q, a }) => <details key={q} className="group rounded-2xl border border-[#ece7f8] bg-[#fbfaff] px-5 py-4 open:bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#262e40]">{q}<span className="text-xl leading-none text-[#6A19F9] transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-sm leading-7 text-[#565d6d]">{a}</p></details>)}</div>
         </div></section>
 
         <section className="cta-section"><div className="container relative grid items-center gap-7 py-12 md:grid-cols-[1fr_auto]">

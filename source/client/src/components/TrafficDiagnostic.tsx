@@ -42,17 +42,17 @@ export default function TrafficDiagnostic() {
 
   return <div>
     {!done ? <div className="diagnostic-shell">
-      <div className="flex items-center justify-between gap-4"><div><p className="eyebrow">Pergunta {step + 1} de {steps.length}</p><p className="mt-2 text-sm font-semibold text-[#6f687c]">{current.title}</p></div><span className="text-sm font-black text-[#6b4ac7]">{pct}%</span></div>
+      <div className="flex items-center justify-between gap-4"><div><p className="eyebrow">Pergunta {step + 1} de {steps.length}</p><p className="mt-2 text-sm font-semibold text-[#686e7c]">{current.title}</p></div><span className="text-sm font-black text-[#6b4ac7]">{pct}%</span></div>
       <div className="progress-track mt-5"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
       <h3 className="mt-8 text-2xl font-black tracking-[-.03em] md:text-3xl">{current.question}</h3>
-      {current.hint && <p className="mt-3 text-sm text-[#6f687c]">{current.hint}</p>}
+      {current.hint && <p className="mt-3 text-sm text-[#686e7c]">{current.hint}</p>}
       <div className="mt-5 grid gap-2.5">{current.options.map(option => <button type="button" key={option} onClick={() => setAnswer(option)} className={`option-button ${selected === option ? "option-selected" : ""}`}><span className={`option-radio ${selected === option ? "option-radio-selected" : ""}`}>{selected === option && <Check size={13} />}</span>{option}</button>)}</div>
       <div className="mt-7 flex items-center justify-between"><button type="button" onClick={() => step > 0 && setStep(step - 1)} className={`button button-secondary ${step === 0 ? "invisible" : ""}`}><ArrowLeft size={16} />Anterior</button><button type="button" disabled={!selected} onClick={next} className="button button-primary disabled:cursor-not-allowed disabled:opacity-45">{step === steps.length - 1 ? "Ver meu diagnóstico" : "Continuar"}<ArrowRight size={16} /></button></div>
     </div> : <div className="result-shell">
       <div className="result-icon"><Sparkles size={25} /></div>
       <p className="eyebrow">Seu diagnóstico inicial</p>
       <h3 className="mt-4 max-w-2xl text-3xl font-black tracking-[-.04em] md:text-5xl">{result.title}</h3>
-      <p className="mt-5 max-w-2xl text-lg leading-8 text-[#625c70]">{result.why}</p>
+      <p className="mt-5 max-w-2xl text-lg leading-8 text-[#5c6270]">{result.why}</p>
       <div className="result-grid mt-7"><div><span>Caminho indicado</span><strong>{result.service}</strong></div><div><span>Ponto de partida sugerido</span><strong>{result.plan}</strong></div></div>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row"><a className="button button-primary" target="_blank" rel="noopener noreferrer" href={whatsappUrl(msg)} onClick={() => trackLeadEvent("whatsapp_diagnostico_trafego")}><MessageCircle size={17} />Receber orientação no WhatsApp</a><button type="button" className="button button-secondary" onClick={reset}><RotateCcw size={16} />Refazer diagnóstico</button></div>
     </div>}
