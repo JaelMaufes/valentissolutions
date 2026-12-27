@@ -50,7 +50,7 @@ export function Header() {
         <details ref={produtos} className="nav-produtos">
           <summary className="nav-anille" aria-label="Sistema Anive e edições por nicho: Box, Imob, Escola e Vistoria"><AnilleSimbolo className="nav-anille-simbolo" id="d" /><span>Anive</span><ChevronDown size={14} aria-hidden="true" /></summary>
           <div className="nav-produtos-painel">
-            <a href={ANIVE_SERVICOS_URL}><img src="/assets/anive/anive-logo-branco.svg" width={808} height={280} alt="Sistema Anive" /><span>Empresas de serviço: do funil ao lucro, com teste grátis</span></a>
+            <a href={ANIVE_SERVICOS_URL}><img src="/assets/anive/anive-logo-branco.svg" width={808} height={280} alt="Sistema Anive" /><span>Empresas de serviço: do funil ao lucro — demo de 30 min</span></a>
             <a href={ANIVE_BOX_URL}><img src="/assets/anive/anive-box-branco.svg" width={1219} height={280} alt="Anive Box" /><span>Boxes, academias e estúdios</span></a>
             <a href={ANIVE_IMOB_URL}><img src="/assets/anive/anive-imob-branco.svg" width={1240} height={280} alt="Anive Imob" /><span>Imobiliárias e corretores</span></a>
             <a href={ANIVE_ESCOLA_URL}><img src="/assets/anive/anive-escola-branco.svg" width={1530} height={280} alt="Anive Escola" /><span>Escolas, bandas e projetos sociais</span></a>
@@ -68,7 +68,7 @@ export function Header() {
         {navItems.map(item => <Link key={item.href} href={item.href} className="mobile-link" aria-current={ativo(item.href) ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}
         <a href={ANIVE_SERVICOS_URL} className="mobile-anille" onClick={() => setOpen(false)}>
           <img src="/assets/anive/anive-logo-branco.svg" width="808" height="280" alt="Sistema Anive" />
-          <span>Gestão por assinatura para empresas de serviço. Teste grátis por 14 dias.</span>
+          <span>Gestão por assinatura para empresas de serviço. Demo de 30 min e garantia de 7 dias.</span>
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
         <a href={ANIVE_BOX_URL} className="mobile-anille mobile-anive-box" onClick={() => setOpen(false)}>

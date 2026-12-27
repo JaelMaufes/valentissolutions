@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
+import { whatsappUrl } from "@/lib/leadIntegration";
 
 /* Apresentação do Sistema Anive no site da Valentis Solutions, na identidade visual
    da marca Anive (canvas "Logo Anive"): noite #061029, símbolo cubo-A, Outfit nos
@@ -6,15 +7,17 @@ import { ArrowRight, Check } from "lucide-react";
 export const ANILLE_URL = "https://anive.sovalentis.com";
 // Anive para empresas de serviço (05/12: o Início do portal passou a apresentar todas as edições)
 export const ANIVE_SERVICOS_URL = "https://anive.sovalentis.com/servicos/";
-export const ANILLE_TESTE_URL = "https://painel.sovalentis.com/?cadastro&plano=essencial";
 export const ANIVE_BOX_URL = "https://anive.sovalentis.com/box/";
-export const ANIVE_BOX_TESTE_URL = "https://painel.sovalentis.com/?cadastro=box&plano=box_pro";
+// Venda assistida: o CTA é a demo de 30 min por vídeo no WhatsApp, com a nossa
+// equipe compartilhando a tela. O site agenda a demo; não abre acesso.
+export const ANIVE_DEMO_URL = whatsappUrl("Olá! Quero agendar uma demo de 30 min do Sistema Anive por vídeo no WhatsApp.");
 export const ANIVE_IMOB_URL = "https://anive.sovalentis.com/imob/";
 export const ANIVE_ESCOLA_URL = "https://anive.sovalentis.com/escola/";
 export const ANIVE_VISTORIA_URL = "https://anive.sovalentis.com/vistoria/";
 
 const destaques = [
-  "Teste grátis por 14 dias, sem cartão",
+  "Demo de 30 min com a nossa equipe, por vídeo no WhatsApp",
+  "Garantia de 7 dias, com reembolso total",
   "Implantação sozinho ou com a nossa equipe",
   "No computador e no celular",
 ];
@@ -37,7 +40,7 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
           </ul>
           <div className="anille-acoes">
             <a className="anille-btn anille-btn-pri" href={ANILLE_URL}>Conhecer o Anive <ArrowRight size={17} /></a>
-            <a className="anille-btn anille-btn-sec" href={ANILLE_TESTE_URL}>Testar grátis por 14 dias</a>
+            <a className="anille-btn anille-btn-sec" href={ANIVE_DEMO_URL} target="_blank" rel="noopener noreferrer">Agendar demo de 30 min</a>
           </div>
           <ul className="anille-destaques">
             {destaques.map(d => <li key={d}><Check size={15} />{d}</li>)}
