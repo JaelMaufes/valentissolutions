@@ -32,7 +32,7 @@ pnpm build     # gera source/dist/public (com a pré-renderização das páginas
 - **Hoje:** GitHub Actions (`.github/workflows/deploy-pages.yml`) compila `source/` a cada push no `main`, confere o pacote (rotas, CNAME, sem ferramentas do editor) e publica no GitHub Pages com o domínio `sovalentis.com`. A raiz do repositório não é publicada.
 - **Página nova:** rota em `App.tsx`, entrada em `lib/seo.ts` e o nome em `routes` do `deploy-pages.yml`. O GitHub Pages (e o Cloudflare Pages) serve `/rota` a partir de `rota.html`, sem redirecionar.
 - **Todo PR:** `.github/workflows/verificar-build.yml` (TypeScript e build).
-- **Migração para o Cloudflare Pages** (decidida em 15/11, roteiro `roteiros/sovalentis-cloudflare.md` do projeto): build `cd source && pnpm install --frozen-lockfile && pnpm build`, saída `source/dist/public`; cabeçalhos em `client/public/_headers`. Depois do domínio no Cloudflare, sai o `deploy-pages.yml` e o repositório fica privado.
+- **Migração para o Cloudflare Pages** (decidida em 15/11, preparada em 26/12/2026; roteiro em `source/docs/migracao-cloudflare.md`): projeto novo `sovalentis-site` (o nome `valentissolutions` já é o projeto dos cartões), raiz do projeto em `source/` (é onde `functions/` é descoberto), build `pnpm install --frozen-lockfile && pnpm build`, saída `dist/public`, variáveis `NODE_VERSION=22` e `VITE_STATIC_FORMS_API_KEY`. Como a canonical é o apex, a zona DNS precisa ir pra Cloudflare (nameservers saem do Wix, com réplica exata de e-mail e subdomínios antes). Depois da virada validada e observada, sai o `deploy-pages.yml`, desliga o GitHub Pages e só então o repositório fica privado.
 - **Cartões `c.sovalentis.com`:** projeto próprio no Cloudflare Pages, sem build, saída `source/cartoes/publico`.
 
 ## Regras
@@ -42,3 +42,4 @@ pnpm build     # gera source/dist/public (com a pré-renderização das páginas
 - Item novo no menu do topo: conferir entre 1024 e 1366 px (o menu não pode quebrar em duas linhas). Produto novo no cubo: redistribuir os ângulos em `BrandHub.tsx`.
 
 Licença: proprietária, todos os direitos reservados à Valentis Solutions.
+
