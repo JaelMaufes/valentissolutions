@@ -74,7 +74,7 @@ export default function TrafegoPago() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#23202e]">
+    <div className="min-h-screen bg-[#fbfaff] text-[#20242e]">
       <Header />
       <main className="lp-trafego">
         <section className="hero-section relative overflow-hidden">
@@ -88,14 +88,14 @@ export default function TrafegoPago() {
                 <Anchor to="diagnostico" className="button button-primary">Fazer diagnóstico gratuito <ArrowRight size={17} /></Anchor>
                 <a className="button button-secondary" target="_blank" rel="noopener noreferrer" href={whatsappUrl(waMsg)} onClick={() => trackLeadEvent("whatsapp_trafego_hero")}>Falar no WhatsApp <MessageCircle size={17} /></a>
               </div>
-              <p className="mt-5 text-sm text-[#69647a]">Prefere testar antes? <Anchor to="sprint" className="font-bold text-[#315EFA] underline-offset-4 hover:underline">Conheça o Sprint de Validação de 15 dias</Anchor>.</p>
+              <p className="mt-5 text-sm text-[#646b7a]">Prefere testar antes? <Anchor to="sprint" className="font-bold text-[#315EFA] underline-offset-4 hover:underline">Conheça o Sprint de Validação de 15 dias</Anchor>.</p>
             </div>
           </div>
         </section>
 
         <section className="section-pad bg-white"><div className="container grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
           <div><p className="eyebrow"><span className="eyebrow-dot" />Para quem é</p><h2 className="section-title mt-3 max-w-xl">Para negócios que querem <span className="gradient-text">crescer com método.</span></h2><ul className="mt-6 grid gap-3">{forWho.map(i => <CheckLine key={i}>{i}</CheckLine>)}</ul></div>
-          <div className="rounded-3xl border border-[#ece7f8] bg-[#faf8ff] p-6 md:p-7"><p className="eyebrow"><span className="eyebrow-dot" />Para quem não é</p><h3 className="mt-3 text-xl font-black tracking-[-.03em]">Preferimos ser diretos desde o início.</h3><ul className="mt-4 grid gap-3">{notForWho.map(i => <li key={i} className="flex items-start gap-3 text-sm leading-6 text-[#5c566d]"><span className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#fde8ee] text-[11px] font-black text-[#c2416b]">×</span>{i}</li>)}</ul></div>
+          <div className="rounded-3xl border border-[#ece7f8] bg-[#faf8ff] p-6 md:p-7"><p className="eyebrow"><span className="eyebrow-dot" />Para quem não é</p><h3 className="mt-3 text-xl font-black tracking-[-.03em]">Preferimos ser diretos desde o início.</h3><ul className="mt-4 grid gap-3">{notForWho.map(i => <li key={i} className="flex items-start gap-3 text-sm leading-6 text-[#565d6d]"><span className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#fde8ee] text-[11px] font-black text-[#c2416b]">×</span>{i}</li>)}</ul></div>
         </div></section>
 
         <section id="sprint" className="section-pad scroll-mt-20"><div className="container">
@@ -103,7 +103,7 @@ export default function TrafegoPago() {
             <div>
               <p className="eyebrow"><span className="eyebrow-dot" />Oferta de entrada</p>
               <h2 className="section-title mt-3">Sprint de <span className="gradient-text">Validação.</span></h2>
-              <p className="mt-4 max-w-xl leading-7 text-[#625b73]">Teste o caminho antes de assumir qualquer compromisso mensal. Em 15 dias você vê a campanha rodando, entende o potencial do seu mercado e recebe um plano claro do que fazer a seguir.</p>
+              <p className="mt-4 max-w-xl leading-7 text-[#5b6273]">Teste o caminho antes de assumir qualquer compromisso mensal. Em 15 dias você vê a campanha rodando, entende o potencial do seu mercado e recebe um plano claro do que fazer a seguir.</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a className="button button-primary" target="_blank" rel="noopener noreferrer" href={whatsappUrl(sprintMsg)} onClick={() => trackLeadEvent("whatsapp_trafego_sprint")}>Quero começar pelo Sprint <ArrowRight size={17} /></a>
                 <Anchor to="diagnostico" className="button button-secondary">Fazer o diagnóstico antes</Anchor>
@@ -113,8 +113,8 @@ export default function TrafegoPago() {
           </div>
 
           <div className="mt-8">
-            <h3 className="text-lg font-black tracking-[-.02em] text-[#2c2640]">E depois do Sprint?</h3>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-[#625b73]">Você decide: seguir com a gestão contínua ou executar o plano de ação por conta própria.</p>
+            <h3 className="text-lg font-black tracking-[-.02em] text-[#262e40]">E depois do Sprint?</h3>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-[#5b6273]">Você decide: seguir com a gestão contínua ou executar o plano de ação por conta própria.</p>
             <ol className="path-grid mt-5">{path.map(({ icon: Icon, label, title, text }) => <li key={title} className="path-step"><span className="path-icon"><Icon size={19} /></span><div><p className="path-label">{label}</p><h4>{title}</h4><p>{text}</p></div></li>)}</ol>
           </div>
         </div></section>
@@ -139,8 +139,8 @@ export default function TrafegoPago() {
         <section className="section-pad bg-white"><div className="container max-w-4xl">
           <p className="eyebrow"><span className="eyebrow-dot" />Perguntas frequentes</p>
           <h2 className="section-title mt-3">Antes de <span className="gradient-text">decidir.</span></h2>
-          <div className="mt-7 grid gap-2.5">{faq.map(({ q, a }) => <details key={q} className="group rounded-2xl border border-[#ece7f8] bg-[#fbfaff] px-5 py-4 open:bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#2c2640]">{q}<span className="text-xl leading-none text-[#6A19F9] transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-sm leading-7 text-[#5c566d]">{a}</p></details>)}</div>
-          <p className="mt-6 text-sm text-[#69647a]">Quer ver o escopo detalhado de cada nível da gestão mensal? <Link href="/planos" className="font-bold text-[#315EFA] underline-offset-4 hover:underline">Conheça os planos</Link>.</p>
+          <div className="mt-7 grid gap-2.5">{faq.map(({ q, a }) => <details key={q} className="group rounded-2xl border border-[#ece7f8] bg-[#fbfaff] px-5 py-4 open:bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#262e40]">{q}<span className="text-xl leading-none text-[#6A19F9] transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-sm leading-7 text-[#565d6d]">{a}</p></details>)}</div>
+          <p className="mt-6 text-sm text-[#646b7a]">Quer ver o escopo detalhado de cada nível da gestão mensal? <Link href="/planos" className="font-bold text-[#315EFA] underline-offset-4 hover:underline">Conheça os planos</Link>.</p>
         </div></section>
 
         <section className="cta-section"><div className="container relative grid items-center gap-7 py-12 md:grid-cols-[1fr_auto]">

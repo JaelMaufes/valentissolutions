@@ -50,7 +50,7 @@ const process = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#23202e]">
+    <div className="min-h-screen bg-[#fbfaff] text-[#20242e]">
       <Header />
       <main>
         <section className="hero-section relative overflow-hidden">
