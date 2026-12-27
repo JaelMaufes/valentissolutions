@@ -1,0 +1,4 @@
+Contact: mailto:contato@sovalentis.com
+Expires: 2027-06-26T23:59:59-03:00
+Preferred-Languages: pt-BR, en
+Canonical: https://sovalentis.com/.well-known/security.txt
