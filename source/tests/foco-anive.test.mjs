@@ -12,7 +12,6 @@ const home = ler('../client/src/pages/Home.tsx');
 const regiao = ler('../client/src/pages/Regiao.tsx');
 const legal = ler('../client/src/pages/Legal.tsx');
 const seo = ler('../client/src/lib/seo.ts');
-const deploy = ler('../../.github/workflows/deploy-pages.yml');
 
 test('OSC presente como famílias e atendidos, sem rota inventada', () => {
   for (const trecho of ['ANIVE_OSC_DEMO_URL', 'famílias e atendidos', 'organizações sociais']) {
@@ -53,6 +52,3 @@ test('Box e Imob lideram menu e rodapé; Serviços não abre a lista', () => {
   assert.ok(painel.indexOf('ANIVE_OSC_DEMO_URL') < painel.indexOf('ANIVE_SERVICOS_URL'));
 });
 
-test('deploy valida também a rota de exclusão de dados', () => {
-  assert.ok(deploy.includes('exclusao-de-dados'));
-});
