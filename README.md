@@ -39,6 +39,7 @@ pnpm build     # gera source/dist/public (com a pré-renderização das páginas
 - Empresa sempre "Valentis Solutions", nunca só "Valentis". Telefone e WhatsApp únicos: (44) 3112-4446 (em `lib/empresa.ts`).
 - Marca da Valentis Solutions pelo kit (`client/public/assets/marca/`); peças do Anive pelo canvas "Logo Anive".
 - Preços do Anive só no portal `anive.sovalentis.com`; preços do Aproxima vêm do Catálogo do Anive (`links_de_venda()`).
+- Foco do Anive (28/12/2026, 90 dias): Box, Imob e OSC na frente (nessa ordem em menu, vitrine e Home); Serviços é manutenção/suporte, Escola e Vistoria seguem na vitrine sem liderar. OSC é famílias/atendidos (nunca alunos) e, sem página no portal nem logo no kit, a faixa abre a demo de 30 min pelo WhatsApp — não inventar rota `/osc/` nem redesenhar logo. Demo de 30 min + garantia de 7 dias + Programa Fundador até 31/01/2027 (30% na mensalidade enquanto ativo); sem teste grátis, sem prometer catraca, Wellhub/TotalPass automático nem cartão recorrente automático (mensalidade por link/Pix). Recurso só entra no site depois de publicado e provado em produção.
 - Item novo no menu do topo: conferir entre 1024 e 1366 px (o menu não pode quebrar em duas linhas). Produto novo no cubo: redistribuir os ângulos em `BrandHub.tsx`.
 
 Licença: proprietária, todos os direitos reservados à Valentis Solutions.
