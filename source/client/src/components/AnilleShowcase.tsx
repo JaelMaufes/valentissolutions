@@ -3,7 +3,7 @@ import { whatsappUrl } from "@/lib/leadIntegration";
 
 /* Apresentação do Sistema Anive no site da Valentis Solutions, na identidade visual
    da marca Anive (canvas "Logo Anive"): noite #061029, símbolo cubo-A, Outfit nos
-   títulos e o descritor em Noto Serif. Telas com dados fictícios (Studio Exemplo). */
+   títulos e o descritor em Noto Serif. Ilustração abstrata da marca, sem captura nem desenho da interface. */
 export const ANILLE_URL = "https://anive.sovalentis.com";
 // Anive para empresas de serviço (05/12: o Início do portal passou a apresentar todas as edições)
 export const ANIVE_SERVICOS_URL = "https://anive.sovalentis.com/servicos/";
@@ -73,10 +73,29 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
           </a>
         </div>
         {!compacto && (
-          <figure className="anille-telas">
-            <img className="anille-tela" src="/assets/anive/resultado-desk-claro.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Aba Resultado do Sistema Anive: lucro do período, recebido, custos e retorno (ROI e ROA)" />
-            <img className="anille-tela-cel" src="/assets/anive/resultado-cel-claro.webp" width="780" height="1688" loading="lazy" decoding="async" alt="" aria-hidden="true" />
-            <figcaption>Dados fictícios.</figcaption>
+          <figure className="anive-beneficio-arte" role="img" aria-label="Ilustração abstrata do Sistema Anive, sem exibição da interface">
+            <svg viewBox="0 0 1200 900" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="anive-beneficio-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#FF2FD2" />
+                  <stop offset=".52" stopColor="#6A1BFF" />
+                  <stop offset="1" stopColor="#00E5FF" />
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="900" rx="42" fill="#061029" />
+              <circle cx="930" cy="150" r="330" fill="url(#anive-beneficio-grad)" opacity=".3" />
+              <circle cx="180" cy="760" r="240" fill="#00E5FF" opacity=".14" />
+              <path d="M-60 700 C260 520 430 820 760 610 S1080 330 1280 470" fill="none" stroke="url(#anive-beneficio-grad)" strokeWidth="42" strokeLinecap="round" />
+              <path d="M90 210 C360 90 610 300 900 150" fill="none" stroke="#00E5FF" strokeWidth="12" strokeLinecap="round" opacity=".55" />
+              <circle cx="260" cy="560" r="74" fill="none" stroke="#fff" strokeWidth="16" opacity=".9" />
+              <circle cx="410" cy="430" r="34" fill="#FF2FD2" />
+              <circle cx="850" cy="390" r="56" fill="none" stroke="#fff" strokeWidth="14" opacity=".75" />
+            </svg>
+            <figcaption>
+              <span>Benefício sem entregar o desenho</span>
+              <strong>Gestão por nicho, demonstração guiada</strong>
+              <small>Box, Imob e OSC com preço claro, demo de 30 min e garantia de 7 dias.</small>
+            </figcaption>
           </figure>
         )}
       </div>
