@@ -395,16 +395,17 @@
 .anille-destaques { margin-top: 22px; display: grid; gap: 8px; font-size: .9rem; color: #A3B0CF; }
 .anille-destaques li { display: flex; align-items: center; gap: 8px; }
 .anille-destaques svg { color: #19D3F0; flex: none; }
-.anille-telas { position: relative; margin: 0 clamp(24px, 6vw, 72px) 0 0; }
-.anille-tela { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
-.anille-tela-cel { position: absolute; right: calc(-1 * clamp(24px, 6vw, 72px)); bottom: -28px; width: 25%; height: auto; border-radius: 18px; border: 5px solid #000; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .9); }
-.anille-telas figcaption { margin-top: 40px; font-size: .78rem; color: #8997B8; }
+.anive-beneficio-arte { position: relative; margin: 0; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .12); background: #061029; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+.anive-beneficio-arte svg { display: block; width: 100%; height: auto; }
+.anive-beneficio-arte figcaption { position: absolute; left: 34px; right: 34px; bottom: 32px; display: grid; gap: 7px; color: #fff; }
+.anive-beneficio-arte figcaption span { color: #00E5FF; font-size: .78rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.anive-beneficio-arte figcaption strong { font-family: "Outfit", "DM Sans", sans-serif; font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1.02; max-width: 12ch; }
+.anive-beneficio-arte figcaption small { color: #D4DCF0; font-size: 1rem; line-height: 1.55; max-width: 42ch; }
 .anille-vitrine-compacta { padding: clamp(48px, 6vw, 80px) 0; }
 .anille-vitrine-compacta .anille-grid { grid-template-columns: 1fr; }
 @media (max-width: 900px) {
   .anille-grid { grid-template-columns: 1fr; }
-  .anille-telas { margin-right: 0; }
-  .anille-tela-cel { right: 8px; width: 28%; }
+  .anive-beneficio-arte figcaption { left: 22px; right: 22px; bottom: 22px; }
 }
 @media (max-width: 520px) {
   .anille-logo { height: 42px; }
