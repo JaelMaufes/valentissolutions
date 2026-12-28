@@ -38,7 +38,7 @@ export const ORGANIZACAO = {
   address: endereco,
   areaServed: [...regiao, { "@type": "Country", name: "Brasil" }],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+55-44-3112-4446", email: EMPRESA.email, areaServed: "BR", availableLanguage: "Portuguese" }],
-  brand: [{ "@type": "Brand", name: "Sistema Anive" }, { "@type": "Brand", name: "Aproxima" }],
+  brand: [{ "@type": "Brand", name: "Sistema Anive" }, { "@type": "Brand", name: "Anive Box" }, { "@type": "Brand", name: "Anive Imob" }, { "@type": "Brand", name: "Anive OSC" }, { "@type": "Brand", name: "Aproxima" }],
   sameAs: ["https://anive.sovalentis.com/"],
 };
 
@@ -56,8 +56,8 @@ const servico = (nome: string, descricao: string, caminho: string, tipo: string)
 export const ROTAS: Rota[] = [
   {
     caminho: "/",
-    titulo: "Valentis Solutions: tráfego pago, Sistema Anive e sistemas sob medida",
-    descricao: "Tráfego pago no Google e na Meta, Sistema Anive de gestão por assinatura, sistemas sob medida e Aproxima. Maringá e Sarandi (PR), atendimento em todo o Brasil.",
+    titulo: "Valentis Solutions: Sistema Anive para boxes, imobiliárias e OSCs",
+    descricao: "Sistema Anive por Valentis Solutions: gestão por assinatura para boxes de CrossFit e HYROX e Pilates, imobiliárias e organizações sociais (OSC). Demo de 30 min, garantia de 7 dias e Programa Fundador até 31/01/2027. Maringá e Sarandi (PR), todo o Brasil.",
     dados: [{ "@context": "https://schema.org", "@type": "WebSite", name: "Valentis Solutions", url: `${SITE}/`, inLanguage: "pt-BR", publisher: { "@id": ORG_ID } }],
   },
   {
@@ -85,7 +85,7 @@ export const ROTAS: Rota[] = [
   {
     caminho: "/sobre",
     titulo: "Sobre a Valentis Solutions | Maringá e Sarandi, PR",
-    descricao: "A Valentis Solutions ajuda pequenos negócios a atrair clientes e organizar a operação: tráfego pago, o Sistema Anive e sistemas sob medida. Sede em Sarandi, PR.",
+    descricao: "A Valentis Solutions é a criadora do Sistema Anive, para boxes, imobiliárias e organizações sociais (OSC), e assina o produto e o suporte. Sede em Sarandi, PR.",
   },
   {
     caminho: "/aproxima",
@@ -95,7 +95,7 @@ export const ROTAS: Rota[] = [
   {
     caminho: "/maringa-e-regiao",
     titulo: "Marketing digital e sistemas em Maringá e Sarandi | Valentis Solutions",
-    descricao: "Tráfego pago, sistema de gestão, sistemas sob medida e cartão NFC para empresas de Maringá, Sarandi, Paiçandu, Marialva e região. Fale pelo (44) 3112-4446.",
+    descricao: "Sistema Anive para boxes, imobiliárias e OSCs, tráfego pago, sistemas sob medida e cartão NFC em Maringá, Sarandi, Paiçandu, Marialva e região. Fale pelo (44) 3112-4446.",
   },
   {
     caminho: "/privacidade",

@@ -1,7 +1,7 @@
 {
   "slug": "valentis-solutions",
   "titulo": "Valentis Solutions",
-  "descricao": "Atrair, organizar e personalizar. Tráfego pago, Sistema Anive e sistemas sob medida, de Maringá para todo o Brasil.",
+  "descricao": "Criadora do Sistema Anive, para boxes, imobiliárias e organizações sociais (OSC). De Maringá para todo o Brasil.",
   "logo": { "src": "/assets/marca/valentis-solutions-escuro.svg", "largura": 939, "altura": 441, "alt": "Valentis Solutions" },
   "cidade": "Maringá, PR",
   "placa": { "logo": { "src": "/assets/marca/valentis-solutions-claro.svg", "largura": 939, "altura": 441, "alt": "Valentis Solutions" } },
@@ -19,9 +19,9 @@
       "tipo": "destaque",
       "logo": { "src": "/assets/anive/anive-logo-branco.svg", "largura": 808, "altura": 280, "alt": "Sistema Anive" },
       "rotulo": "Conheça o Anive",
-      "titulo": "Sistema de Gestão, do funil ao lucro.",
-      "texto": "Leads, contratos, cobranças, ordens de serviço e resultado num só lugar.",
-      "selo": "Demo de 30 min · garantia de 7 dias",
+      "titulo": "Gestão por nicho: Box, Imob e OSC.",
+      "texto": "Boxes de CrossFit e HYROX e Pilates, imobiliárias (vendas e locação) e organizações sociais, com famílias e atendidos.",
+      "selo": "Demo de 30 min · garantia de 7 dias · Fundador até 31/01/2027",
       "link": "https://anive.sovalentis.com",
       "botao": "Conhecer o Anive"
     },

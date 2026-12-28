@@ -1,23 +1,24 @@
 import { ArrowRight, Check, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { Footer, Header, whatsappUrl } from "@/components/MarketingLayout";
-import { ANIVE_BOX_URL, ANIVE_ESCOLA_URL, ANIVE_IMOB_URL, ANIVE_SERVICOS_URL, ANIVE_VISTORIA_URL } from "@/components/AnilleShowcase";
+import { ANILLE_URL, ANIVE_BOX_URL, ANIVE_ESCOLA_URL, ANIVE_IMOB_URL, ANIVE_OSC_DEMO_URL, ANIVE_VISTORIA_URL } from "@/components/AnilleShowcase";
 import { EMPRESA } from "@/lib/empresa";
 
 /* Página regional (Maringá, Sarandi e região). Só o que a Valentis Solutions faz de fato na região:
    nada de promessa de atendimento presencial além da entrega do Aproxima em mãos. */
 const frentes = [
+  { titulo: "Sistema Anive de gestão", texto: "Edições para boxes e Pilates, imobiliárias e organizações sociais (OSC), por assinatura, com demo de 30 min e garantia de 7 dias. Feito em Sarandi, com suporte de quem está perto.", href: ANILLE_URL, rotulo: "Conhecer o Anive", interno: false },
   { titulo: "Tráfego pago para negócios da região", texto: "Campanhas no Google Ads e na Meta (Instagram e Facebook) que aparecem para quem procura o seu serviço em Maringá, Sarandi e cidades vizinhas, com diagnóstico gratuito antes de começar.", href: "/trafego-pago", rotulo: "Ver tráfego pago", interno: true },
-  { titulo: "Sistema Anive de gestão", texto: "Funil de vendas, contratos, cobrança com baixa automática, nota fiscal, OS e painel de lucro, por assinatura. Feito em Sarandi, com suporte de quem está perto.", href: ANIVE_SERVICOS_URL, rotulo: "Conhecer o Anive", interno: false },
   { titulo: "Sistemas sob medida", texto: "Quando a operação pede algo único: estoque, agenda, vendas, cobrança e financeiro do jeito da sua empresa, com escopo claro e evolução por etapas.", href: "/sistemas", rotulo: "Ver sistemas sob medida", interno: true },
   { titulo: "Aproxima: cartão de visita NFC", texto: "Adesivo NFC, página de contato e placa de entrada com QR code. Em Maringá e Sarandi, entregamos em mãos e gravamos o adesivo na sua frente.", href: "/aproxima", rotulo: "Ver o Aproxima", interno: true },
 ];
 
 const edicoes = [
-  { nome: "Anive Box", para: "boxes, academias e estúdios", href: ANIVE_BOX_URL },
-  { nome: "Anive Imob", para: "imobiliárias e corretores", href: ANIVE_IMOB_URL },
-  { nome: "Anive Escola", para: "escolas de música, bandas e projetos sociais", href: ANIVE_ESCOLA_URL },
+  { nome: "Anive Box", para: "boxes de CrossFit e HYROX, academias e Pilates", href: ANIVE_BOX_URL },
+  { nome: "Anive Imob", para: "imobiliárias e corretores, vendas e locação", href: ANIVE_IMOB_URL },
+  { nome: "Anive OSC", para: "organizações sociais, famílias e atendidos (demo pelo WhatsApp)", href: ANIVE_OSC_DEMO_URL },
   { nome: "Anive Vistoria", para: "vistoria de imóveis com IA", href: ANIVE_VISTORIA_URL },
+  { nome: "Anive Escola", para: "escolas de música e dança e bandas", href: ANIVE_ESCOLA_URL },
 ];
 
 const cidades = ["Maringá", "Sarandi", "Paiçandu", "Marialva", "Mandaguari", "Mandaguaçu"];

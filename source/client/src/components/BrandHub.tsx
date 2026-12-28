@@ -59,7 +59,7 @@ export default function BrandHub() {
           </a>
         </div>
         <div {...pos(EXTERNA.box, "ext")}>
-          <a className="bh-box" href={ANIVE_BOX_URL} aria-label="Conhecer o Anive Box, sistema para boxes, academias e estúdios">
+          <a className="bh-box" href={ANIVE_BOX_URL} aria-label="Conhecer o Anive Box, sistema para boxes de CrossFit e HYROX, academias e estúdios de Pilates">
             <img src="/assets/anive/anive-box-branco.svg" width={1219} height={280} alt="" decoding="async" />
           </a>
         </div>
@@ -69,7 +69,7 @@ export default function BrandHub() {
           </a>
         </div>
         <div {...pos(EXTERNA.escola, "ext")}>
-          <a className="bh-box bh-escola" href={ANIVE_ESCOLA_URL} aria-label="Conhecer o Anive Escola, sistema para escolas de música, bandas e projetos sociais">
+          <a className="bh-box bh-escola" href={ANIVE_ESCOLA_URL} aria-label="Conhecer o Anive Escola, sistema para escolas de música e dança e bandas">
             <img src="/assets/anive/anive-escola-branco.svg" width={1530} height={280} alt="" decoding="async" />
           </a>
         </div>
