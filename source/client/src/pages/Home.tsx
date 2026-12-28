@@ -50,24 +50,24 @@ const process = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#20242e]">
+    <div className="home-page min-h-screen bg-[#f7f8fc] text-[#20242e]">
       <Header />
-      <main>
+      <main id="conteudo">
         <section className="hero-section relative overflow-hidden">
-          <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
           <div className="container relative grid items-center gap-12 py-20 lg:grid-cols-[1fr_1fr] lg:py-24">
             <div className="reveal">
-              <div className="eyebrow mb-6"><span className="eyebrow-dot" />Valentis Solutions · Maringá, PR, para todo o Brasil</div>
-              <h1 className="display-title hero-title-home max-w-4xl">Soluções para <span className="gradient-text">atrair, organizar e crescer.</span></h1>
+              <div className="eyebrow mb-6"><span className="eyebrow-dot" />Anive · um produto Valentis Solutions</div>
+              <h1 className="display-title hero-title-home">Gestão por nicho para <span className="gradient-text">Box, Imob e OSC.</span></h1>
+              <p className="hero-lead">A Valentis Solutions assina o Sistema Anive: cada edição fala a língua da sua operação, com demo de 30 min com a nossa equipe e garantia de 7 dias.</p>
               <p className="hero-escolha mt-8">Escolha pelo seu negócio</p>
               <nav className="hero-portas mt-3" aria-label="Escolha pelo seu tipo de negócio">
-                <a className="hero-porta porta-box" href={ANIVE_BOX_URL}><Dumbbell size={20} aria-hidden="true" /><span><strong>Box, academia ou Pilates</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="hero-porta porta-imob" href={ANIVE_IMOB_URL}><Building2 size={20} aria-hidden="true" /><span><strong>Imobiliária ou corretor</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="hero-porta porta-escola" href={ANIVE_OSC_DEMO_URL} target="_blank" rel="noopener noreferrer"><HeartHandshake size={20} aria-hidden="true" /><span><strong>Organização social (OSC)</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="hero-porta porta-vistoria" href={ANIVE_VISTORIA_URL}><ScanSearch size={20} aria-hidden="true" /><span><strong>Vistoria de imóveis</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="hero-porta porta-escola" href={ANIVE_ESCOLA_URL}><Music size={20} aria-hidden="true" /><span><strong>Escola ou banda</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
-                <a className="hero-porta porta-anive" href={ANIVE_SERVICOS_URL}><Layers3 size={20} aria-hidden="true" /><span><strong>Empresa de serviço</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
-                <Link className="hero-porta porta-trafego" href="/trafego-pago"><Target size={20} aria-hidden="true" /><span><strong>Quero mais clientes</strong></span><ArrowRight size={17} aria-hidden="true" /></Link>
+                <a className="hero-porta porta-prioritaria porta-box" href={ANIVE_BOX_URL}><Dumbbell size={20} aria-hidden="true" /><span><strong>Box, academia ou Pilates</strong><small>CrossFit, HYROX e Pilates</small></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="hero-porta porta-prioritaria porta-imob" href={ANIVE_IMOB_URL}><Building2 size={20} aria-hidden="true" /><span><strong>Imobiliária ou corretor</strong><small>Vendas, locação e repasse</small></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="hero-porta porta-prioritaria porta-osc" href={ANIVE_OSC_DEMO_URL} target="_blank" rel="noopener noreferrer"><HeartHandshake size={20} aria-hidden="true" /><span><strong>Organização social (OSC)</strong><small>Famílias, atendidos e prestação de contas</small></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="hero-porta porta-secundaria porta-vistoria" href={ANIVE_VISTORIA_URL}><ScanSearch size={20} aria-hidden="true" /><span><strong>Vistoria de imóveis</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="hero-porta porta-secundaria porta-escola" href={ANIVE_ESCOLA_URL}><Music size={20} aria-hidden="true" /><span><strong>Escola ou banda</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="hero-porta porta-secundaria porta-anive" href={ANIVE_SERVICOS_URL}><Layers3 size={20} aria-hidden="true" /><span><strong>Empresa de serviço</strong></span><ArrowRight size={17} aria-hidden="true" /></a>
+                <Link className="hero-porta porta-secundaria porta-trafego" href="/trafego-pago"><Target size={20} aria-hidden="true" /><span><strong>Quero mais clientes</strong></span><ArrowRight size={17} aria-hidden="true" /></Link>
               </nav>
               <p className="hero-diag mt-4">Não sabe por onde começar? <Link href="/trafego-pago#diagnostico">Faça o diagnóstico inicial</Link></p>
               
@@ -76,7 +76,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="frentes" className="section-pad bg-white"><div className="container"><div className="section-intro"><div><p className="eyebrow"><span className="eyebrow-dot" />Nossas frentes</p><h2 className="section-title mt-4">Escolha o caminho<br /><span className="gradient-text">mais próximo do seu desafio.</span></h2></div><p className="section-lead">O Sistema Anive é o centro: cada edição fala a língua do nicho. Tráfego e sistemas sob medida entram quando a operação pede.</p></div><div className="fronts-grid mt-12">{fronts.map(({ icon: Icon, externo, ...front }) => <FrontCard key={front.title} href={front.href} externo={externo} className={`front-card ${front.tone}`}><div className="flex items-start justify-between"><span className="front-icon"><Icon size={21} /></span><ArrowRight className="front-arrow" size={20} /></div><p className="front-eyebrow">{front.eyebrow}</p><h3>{front.title}</h3><p className="front-description">{front.description}</p><span className="front-link">{front.label} <ArrowRight size={15} /></span></FrontCard>)}</div></div></section>
+        <section id="frentes" className="section-pad bg-white"><div className="container"><div className="section-intro"><div><p className="eyebrow"><span className="eyebrow-dot" />Nossas frentes</p><h2 className="section-title mt-4">Escolha o caminho<br /><span className="gradient-text">mais próximo do seu desafio.</span></h2></div><p className="section-lead">O Sistema Anive é o centro: cada edição fala a língua do nicho. Tráfego e sistemas sob medida entram quando a operação pede.</p></div><div className="fronts-grid mt-12">{fronts.map(({ icon: Icon, externo, ...front }) => <FrontCard key={front.title} href={front.href} externo={externo} className={`front-card ${front.tone}`}><div className="flex items-start justify-between"><span className="front-icon"><Icon size={21} aria-hidden="true" /></span><ArrowRight className="front-arrow" size={20} aria-hidden="true" /></div><p className="front-eyebrow">{front.eyebrow}</p><h3>{front.title}</h3><p className="front-description">{front.description}</p><span className="front-link">{front.label} <ArrowRight size={15} aria-hidden="true" /></span></FrontCard>)}</div></div></section>
 
         <AnilleShowcase />
 

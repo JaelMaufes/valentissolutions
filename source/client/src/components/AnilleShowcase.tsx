@@ -35,7 +35,7 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
         <div className="anille-texto">
           <img className="anille-logo" src="/assets/anive/anive-logo-branco.svg" width="808" height="280" alt="Anive" />
           <p className="anille-descritor">Um produto Valentis Solutions</p>
-          <h2 id={`${id}-titulo`} className="anille-titulo">Um sistema para cada operação.</h2>
+          <h2 id={`${id}-titulo`} className="anille-titulo">Box, Imob e OSC na frente.</h2>
           <p className="anille-copy">
             O Sistema Anive, por Valentis Solutions, é a plataforma de gestão por assinatura feita por nicho: boxes de CrossFit e HYROX e estúdios de Pilates, imobiliárias e organizações sociais (OSC), com edições também para vistoria de imóveis, escolas e empresas de serviço.
           </p>
@@ -43,31 +43,33 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
             {modulos.map(m => <li key={m}>{m}</li>)}
           </ul>
           <div className="anille-acoes">
-            <a className="anille-btn anille-btn-pri" href={ANILLE_URL}>Conhecer o Anive <ArrowRight size={17} /></a>
+            <a className="anille-btn anille-btn-pri" href={ANILLE_URL}>Conhecer o Anive <ArrowRight size={17} aria-hidden="true" /></a>
             <a className="anille-btn anille-btn-sec" href={ANIVE_DEMO_URL} target="_blank" rel="noopener noreferrer">Agendar demo de 30 min</a>
           </div>
           <ul className="anille-destaques">
-            {destaques.map(d => <li key={d}><Check size={15} />{d}</li>)}
+            {destaques.map(d => <li key={d}><Check size={15} aria-hidden="true" />{d}</li>)}
           </ul>
           <p className="anive-edicoes-titulo">Edições do Anive por nicho</p>
-          <a className="anive-box-faixa" href={ANIVE_BOX_URL}>
+          <a className="anive-box-faixa anive-faixa-prioritaria" href={ANIVE_BOX_URL}>
+            <span className="anive-faixa-ordem" aria-hidden="true">01</span>
             <img className="anive-box-faixa-logo" src="/assets/anive/anive-box-branco.svg" width="1219" height="280" alt="Anive Box" /><span>para boxes de CrossFit e HYROX, academias e estúdios de Pilates: aulas e check-in, app do aluno pelo link, cronômetro na TV, venda no balcão com o Anive Pay e mensalidade por link e Pix.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
-          <a className="anive-box-faixa anive-imob-faixa" href={ANIVE_IMOB_URL}>
+          <a className="anive-box-faixa anive-imob-faixa anive-faixa-prioritaria" href={ANIVE_IMOB_URL}>
+            <span className="anive-faixa-ordem" aria-hidden="true">02</span>
             <img className="anive-box-faixa-logo" src="/assets/anive/anive-imob-branco.svg" width="1240" height="280" alt="Anive Imob" /><span>para imobiliárias e corretores: vendas com CRM e plantão, locação com cobrança do aluguel, repasse por Pix, seguro incêndio e notas do mês. A vistoria com IA é contratada à parte.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
-          <a className="anive-box-faixa anive-imob-faixa" href={ANIVE_OSC_DEMO_URL} target="_blank" rel="noopener noreferrer">
-            <img className="anive-box-faixa-logo" src="/assets/anive/anive-logo-branco.svg" width="808" height="280" alt="Anive" /><span><strong>OSC</strong> para organizações sociais: famílias e atendidos, presença, documentos e prestação de contas, sem chamar atendido de aluno. Agende a demo de 30 min.</span>
+          <a className="anive-box-faixa anive-osc-faixa anive-faixa-prioritaria" href={ANIVE_OSC_DEMO_URL} target="_blank" rel="noopener noreferrer">
+            <span className="anive-faixa-ordem" aria-hidden="true">03</span><img className="anive-box-faixa-logo" src="/assets/anive/anive-logo-branco.svg" width="808" height="280" alt="Anive" /><span><strong>OSC</strong> para organizações sociais: famílias e atendidos, presença, documentos e prestação de contas, sem chamar atendido de aluno. Agende a demo de 30 min.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
-          <a className="anive-box-faixa anive-vistoria-faixa" href={ANIVE_VISTORIA_URL}>
+          <a className="anive-box-faixa anive-vistoria-faixa anive-faixa-secundaria" href={ANIVE_VISTORIA_URL}>
             <span className="anive-box-selo">Novo</span>
             <img className="anive-box-faixa-logo" src="/assets/anive/anive-vistoria-branco.svg" width="1530" height="280" alt="Anive Vistoria" /><span>vistoria de imóveis com IA para imobiliárias, corretores e vistoriadores: laudo pronto no celular e o inquilino responde e assina pelo link.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
-          <a className="anive-box-faixa anive-escola-faixa" href={ANIVE_ESCOLA_URL}>
+          <a className="anive-box-faixa anive-escola-faixa anive-faixa-secundaria" href={ANIVE_ESCOLA_URL}>
             <img className="anive-box-faixa-logo" src="/assets/anive/anive-escola-branco.svg" width="1530" height="280" alt="Anive Escola" /><span>para escolas de música e dança e bandas: chamada, horário fixo com substituição de professores e documentos assinados pelo app. Organização social é a edição OSC, acima.</span>
             <ArrowRight size={17} aria-hidden="true" />
           </a>
@@ -92,9 +94,9 @@ export default function AnilleShowcase({ id = "anille", compacto = false }: { id
               <circle cx="850" cy="390" r="56" fill="none" stroke="#fff" strokeWidth="14" opacity=".75" />
             </svg>
             <figcaption>
-              <span>Benefício sem entregar o desenho</span>
-              <strong>Gestão por nicho, demonstração guiada</strong>
-              <small>Box, Imob e OSC com preço claro, demo de 30 min e garantia de 7 dias.</small>
+              <span>Demonstração guiada</span>
+              <strong>Veja funcionando, com a nossa equipe</strong>
+              <small>Demo de 30 min por vídeo no WhatsApp, garantia de 7 dias e Programa Fundador até 31/01/2027.</small>
             </figcaption>
           </figure>
         )}

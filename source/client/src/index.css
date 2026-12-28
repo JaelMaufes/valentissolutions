@@ -706,3 +706,100 @@ main > section:not(:first-child):not(.anille-vitrine):not(.cta-section):not(.ani
 .hero-escolha { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #666d7c; }
 .hero-porta { padding: .8rem 1rem; }
 .hero-porta strong { font-size: .95rem; }
+
+/* =====================================================================
+   Home e vitrine (28/12): paleta contida, composição respirada e
+   tipografia forte. Princípios, sem copiar referência externa:
+   Noite #061029 como tinta, um acento por superfície, movimento curto
+   e só onde ajuda a entender. Sem captura de interface, sem asset novo.
+   ===================================================================== */
+.home-page { --noite: #061029; --tinta: #18223b; --texto: #3f475c; --linha: #dde3ef; --acento: #315efa; }
+.home-page .hero-section { background: #f7f8fc; border-bottom: 1px solid var(--linha); }
+.home-page .hero-section .container { padding-block: clamp(3.5rem, 7vw, 6.5rem); gap: clamp(2.5rem, 5vw, 5rem); }
+.home-page .eyebrow { color: #43507a; letter-spacing: .16em; }
+.home-page .hero-title-home { font-family: "Outfit", "DM Sans", sans-serif; font-weight: 650; font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.045em; color: var(--noite); max-width: 11ch; text-wrap: balance; }
+.home-page .hero-title-home .gradient-text { background: none; color: var(--acento); -webkit-text-fill-color: currentColor; }
+.home-page .hero-lead { margin-top: 1.5rem; max-width: 34rem; font-size: clamp(1.02rem, 1.4vw, 1.16rem); line-height: 1.72; color: var(--texto); text-wrap: pretty; }
+.home-page .hero-escolha { margin-top: 2.25rem; color: #43507a; }
+.home-page .hero-portas { gap: .6rem; max-width: 38rem; }
+.home-page .hero-porta { min-height: 56px; border: 1px solid var(--linha); border-radius: .9rem; background: #fff; box-shadow: none; color: var(--tinta); transition: border-color .18s ease, transform .18s ease; }
+.home-page .hero-porta > svg:first-child { color: var(--acento); }
+.home-page .hero-porta small { color: #55617c; }
+.home-page .porta-prioritaria { min-height: 68px; padding: 1rem 1.1rem; border-color: #c3cdea; }
+.home-page .porta-prioritaria strong { font-size: 1.04rem; }
+.home-page .porta-secundaria { min-height: 52px; padding-block: .7rem; color: #43507a; }
+.home-page .porta-secundaria strong { font-weight: 800; font-size: .92rem; }
+.home-page .hero-diag { color: #43507a; }
+.home-page .hero-diag a { color: var(--acento); }
+@media (hover: hover) { .home-page .hero-porta:hover { transform: translateY(-1px); border-color: var(--acento); box-shadow: 0 10px 24px -18px rgba(6, 16, 41, .45); } }
+.home-page .hero-porta:focus-visible, .home-page .front-card:focus-visible, .home-page .hero-diag a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+@media (min-width: 640px) {
+  .home-page .porta-prioritaria { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; }
+  .home-page .porta-prioritaria > svg:last-child { display: block; color: #7c89ab; }
+}
+/* Órbita mais lenta e discreta: presença da marca sem competir com a leitura */
+.home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node) { animation-duration: 160s; }
+.home-page .bh-orbitas .bh-particle { opacity: .4; box-shadow: none; }
+.home-page .brand-parallax-icon { will-change: auto; }
+/* Seções da Home sem o foco que apaga e encolhe na rolagem: leitura estável */
+.home-page main > section > * { animation: none !important; }
+.home-page .section-pad { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+.home-page .section-title { font-family: "Outfit", "DM Sans", sans-serif; font-weight: 650; letter-spacing: -.04em; color: var(--noite); text-wrap: balance; }
+.home-page .section-title .gradient-text { background: none; color: var(--acento); -webkit-text-fill-color: currentColor; }
+.home-page .section-lead { color: var(--texto); }
+.home-page .front-card { border-color: var(--linha); border-radius: 1.1rem; box-shadow: none; transition: border-color .18s ease, transform .18s ease; }
+.home-page .front-card-blue, .home-page .front-card-purple { background: #fff; }
+.home-page .front-card-anille { background: var(--noite); border-color: var(--noite); }
+.home-page .front-card-anille .front-icon { background: #fff; color: var(--noite); }
+.home-page .front-card-anille .front-eyebrow, .home-page .front-card-anille .front-arrow, .home-page .front-card-anille .front-link { color: #7dd8f2; }
+.home-page .front-eyebrow { color: #55617c; }
+.home-page .front-description { color: var(--texto); }
+@media (hover: hover) { .home-page .front-card:hover { transform: translateY(-2px); border-color: #b9c6e4; box-shadow: 0 16px 32px -24px rgba(6, 16, 41, .4); } }
+
+/* Vitrine Anive: noite sólida, acento ciano, gradiente só na arte abstrata */
+.anille-vitrine { padding: clamp(72px, 9vw, 128px) 0; }
+.anille-vitrine::before, .anille-vitrine::after { height: 1px; background: rgba(255, 255, 255, .14); }
+.anille-grid { align-items: start; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.anille-descritor { color: #7dd8f2; }
+.anille-titulo { font-weight: 650; font-size: clamp(2.5rem, 5vw, 4.2rem); letter-spacing: -.04em; max-width: 12ch; text-wrap: balance; }
+.anille-copy { color: #b9c4de; }
+.anille-modulos li { border-color: rgba(255, 255, 255, .18); color: #dbe3f4; }
+.anille-btn { min-height: 52px; border-radius: .9rem; transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.anille-btn-pri { background: #fff; color: #061029; box-shadow: none; }
+.anille-btn-sec { border: 1px solid rgba(255, 255, 255, .4); }
+@media (hover: hover) {
+  .anille-btn-pri:hover { filter: none; background: #d9f4fc; transform: translateY(-1px); }
+  .anille-btn-sec:hover { border-color: #7dd8f2; transform: translateY(-1px); }
+}
+.anille-btn:focus-visible, .anive-box-faixa:focus-visible { outline: 3px solid #7dd8f2; outline-offset: 3px; }
+.anille-destaques { color: #b9c4de; line-height: 1.55; }
+.anille-destaques svg { color: #7dd8f2; margin-top: .2rem; }
+.anive-edicoes-titulo { color: #93a3c4; margin-top: 2.25rem; }
+.anive-box-faixa { background: #0a1738; border: 1px solid rgba(255, 255, 255, .16); border-radius: 1rem; min-height: 64px; padding: 1rem 1.1rem; transition: border-color .18s ease, transform .18s ease; }
+.anive-box-faixa { flex-wrap: wrap; }
+.anive-box-faixa > svg { order: 2; margin-left: auto; }
+.anive-box-faixa > span:not(.anive-faixa-ordem):not(.anive-box-selo) { flex: 1 1 100%; min-width: 0; order: 3; padding-left: 2.1rem; }
+@media (hover: hover) { .anive-box-faixa:hover { box-shadow: none; border-color: rgba(125, 216, 242, .65); transform: translateY(-1px); } }
+.anive-faixa-ordem { flex: none; font-family: "Outfit", "DM Sans", sans-serif; font-size: .82rem; font-weight: 650; letter-spacing: .08em; color: #7dd8f2; }
+.anive-faixa-secundaria { min-height: 56px; background: #08142f; color: #aebbd6; }
+.anive-box-selo { background: #fff; color: #061029; }
+.anive-beneficio-arte { border-radius: 1.25rem; box-shadow: none; }
+.anive-beneficio-arte svg { filter: saturate(.72); opacity: .92; }
+.anive-beneficio-arte figcaption { position: static; padding: 1.6rem; background: #08142f; border-top: 1px solid rgba(255, 255, 255, .14); }
+.anive-beneficio-arte figcaption span { color: #7dd8f2; }
+.anive-beneficio-arte figcaption small { color: #b9c4de; }
+
+@media (max-width: 640px) {
+  .home-page .hero-section .container { padding-block: 3rem 3.5rem; }
+  .home-page .hero-title-home { font-size: clamp(2.65rem, 13vw, 3.4rem); }
+  .home-page .hero-porta { min-height: 56px; }
+  .home-page .porta-prioritaria { min-height: 64px; }
+  .anille-vitrine { padding: 64px 0; }
+  .anive-box-faixa > span:not(.anive-faixa-ordem):not(.anive-box-selo) { padding-left: 0; }
+  .anive-beneficio-arte figcaption { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-porta, .home-page .front-card, .anille-btn, .anive-box-faixa { transition: none; }
+  .home-page .hero-porta:hover, .home-page .front-card:hover, .anille-btn:hover, .anive-box-faixa:hover { transform: none; }
+  .home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node, .bh-particle) { animation: none !important; }
+}
