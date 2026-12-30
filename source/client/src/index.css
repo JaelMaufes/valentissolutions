@@ -803,3 +803,141 @@ main > section:not(:first-child):not(.anille-vitrine):not(.cta-section):not(.ani
   .home-page .hero-porta:hover, .home-page .front-card:hover, .anille-btn:hover, .anive-box-faixa:hover { transform: none; }
   .home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node, .bh-particle) { animation: none !important; }
 }
+
+/* =====================================================================
+   Visual moderno e futurista (30/12, pedido do dono): a Home entra na
+   Noite #061029 sólida (nunca arroxeada), com o gradiente da marca
+   magenta → violeta → azul → ciano só como acento (título, filetes,
+   ícones e ação principal). Superfícies sólidas, sem fundo translúcido;
+   tipografia Outfit forte, respiro e movimento curto e contido.
+   Escopo: .home-page e a vitrine do Anive; topo e rodapé sólidos em todo
+   o site. Sem asset, fonte ou dependência nova, sem captura de interface,
+   sem mudar texto, link, SEO ou oferta (demo de 30 min + garantia de 7
+   dias seguem como estão). Hierarquia Box > Imob > OSC preservada.
+   Contrastes medidos sobre a Noite: branco 18,9:1, texto #dbe3f4 14,6:1,
+   secundário #b9c4de 10,8:1, acento #7dd8f2 11,7:1.
+   ===================================================================== */
+:root {
+  --noite: #061029;
+  --noite-2: #08142f;
+  --noite-3: #0a1738;
+  --grad-marca: linear-gradient(100deg, #ff2fd2 0%, #6a1bff 42%, #3b5bff 72%, #00e5ff 100%);
+}
+
+/* Topo e rodapé: Noite sólida em todo o site, filete no gradiente da marca */
+.site-header, .site-header-rolou, .site-header-aberto { background: var(--noite); backdrop-filter: none; }
+.site-header::after { height: 2px; background: var(--grad-marca); opacity: 1; }
+footer { background: var(--noite) !important; border-top: 0 !important; box-shadow: inset 0 2px 0 0 #3b5bff; }
+
+/* Home na Noite */
+.home-page { background: var(--noite); color: #dbe3f4; }
+.home-page main .eyebrow, .home-page .lead-capture-heading .eyebrow { color: #7dd8f2; }
+.home-page .lead-form-card .eyebrow { color: #43507a; }
+.home-page .eyebrow-dot { background: var(--grad-marca); box-shadow: none; }
+.home-page .section-title { color: #fff; font-weight: 700; }
+.home-page .section-title .gradient-text, .home-page .hero-title-home .gradient-text {
+  background: var(--grad-marca); background-clip: text; -webkit-background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.home-page .section-lead { color: #b9c4de; }
+
+/* Hero: grade fina de fundo, título forte e portas sólidas */
+.home-page .hero-section {
+  background-color: var(--noite);
+  background-image:
+    linear-gradient(rgba(125, 216, 242, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 216, 242, .07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.home-page .hero-title-home { color: #fff; font-weight: 700; font-size: clamp(3.1rem, 6.4vw, 5.9rem); letter-spacing: -.05em; }
+.home-page .hero-lead { color: #dbe3f4; }
+.home-page .hero-escolha { color: #93a3c4; }
+.home-page .hero-porta { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); color: #fff; min-height: 60px; }
+.home-page .hero-porta small { color: #b9c4de; }
+.home-page .porta-prioritaria { min-height: 72px; border-color: rgba(125, 216, 242, .45); }
+.home-page .porta-secundaria { min-height: 56px; background: var(--noite-2); color: #dbe3f4; }
+.home-page .porta-box > svg:first-child { color: #00e5ff; }
+.home-page .porta-imob > svg:first-child { color: #ff5ce8; }
+.home-page .porta-osc > svg:first-child { color: #a99bff; }
+.home-page .porta-prioritaria > svg:last-child { color: #7dd8f2; }
+.home-page .hero-diag { color: #b9c4de; }
+.home-page .hero-diag a { color: #7dd8f2; }
+@media (hover: hover) {
+  .home-page .hero-porta:hover { border-color: #00e5ff; box-shadow: 0 14px 30px -20px rgba(0, 229, 255, .55); }
+}
+.home-page .hero-porta:focus-visible, .home-page .front-card:focus-visible, .home-page .hero-diag a:focus-visible {
+  outline: 3px solid #00e5ff; outline-offset: 3px;
+}
+
+/* Órbita da marca: anéis e partículas presentes, giro calmo */
+.home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node) { animation-duration: 120s; }
+.home-page .bh-orbitas .bh-particle { opacity: .85; box-shadow: 0 0 12px rgba(0, 229, 255, .65); }
+.home-page .bh-orbitas .bh-orb-int { background: radial-gradient(circle, rgba(10, 23, 56, .9), rgba(6, 16, 41, .25) 72%); border-color: rgba(125, 216, 242, .35); }
+.home-page .bh-orbitas .bh-orb-ext { border-color: rgba(255, 47, 210, .32); }
+.home-page .bh-node { background: #fff; border-color: #fff; }
+
+/* Frentes, processo e encaixe: superfícies sólidas sobre a Noite */
+.home-page #frentes, .home-page #processo, .home-page main > section:has(.fit-grid) { background: var(--noite-2); }
+.home-page .front-card { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); color: #dbe3f4; }
+.home-page .front-card h3 { color: #fff; font-family: "Outfit", "DM Sans", sans-serif; font-weight: 700; }
+.home-page .front-eyebrow { color: #7dd8f2; }
+.home-page .front-description { color: #b9c4de; }
+.home-page .front-icon { background: var(--noite); color: #00e5ff; box-shadow: none; border: 1px solid rgba(125, 216, 242, .4); }
+.home-page .front-arrow, .home-page .front-link { color: #7dd8f2; }
+.home-page .front-card-anille { background: var(--noite); border: 1.5px solid transparent;
+  background: linear-gradient(var(--noite), var(--noite)) padding-box, var(--grad-marca) border-box; }
+.home-page .front-card-anille .front-icon { background: var(--grad-marca); color: #fff; border: 0; }
+@media (hover: hover) {
+  .home-page .front-card:hover { border-color: rgba(0, 229, 255, .6); box-shadow: 0 18px 36px -26px rgba(0, 229, 255, .6); }
+}
+.home-page .process-grid { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .14); }
+.home-page .process-card { background: var(--noite-3); }
+.home-page .process-card:hover { background: #0d1d45; }
+.home-page .process-index { color: #7dd8f2; }
+.home-page .process-icon { background: var(--noite); color: #00e5ff; border: 1px solid rgba(125, 216, 242, .4); }
+.home-page .process-card h3 { color: #fff; }
+.home-page .process-card p { color: #b9c4de; }
+.home-page .fit-card { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); }
+.home-page .fit-card svg { color: #00e5ff; }
+.home-page .fit-card h3 { color: #fff; }
+.home-page .fit-card p { color: #b9c4de; }
+.home-page .button-dark { background: var(--grad-marca); color: #fff; box-shadow: 0 14px 30px -16px rgba(106, 27, 255, .8); min-height: 52px; }
+
+/* Faixa de confiança e chamada final */
+.home-page .trust-strip { background: var(--noite); border-block: 1px solid rgba(255, 255, 255, .12); }
+.home-page .trust-number { color: #00e5ff; }
+.home-page .trust-text { color: #b9c4de; }
+.home-page .cta-section { background: var(--noite); box-shadow: inset 0 2px 0 0 #6a1bff; }
+.home-page .cta-section .text-white\/70 { color: #b9c4de; }
+
+/* Captação: seção na Noite, formulário em superfície branca sólida */
+.home-page .lead-capture-section { background: var(--noite-2); }
+.home-page .lead-form-card { background: #fff; border-color: #fff; }
+.home-page .lead-whatsapp-card { background: var(--noite); border: 1.5px solid transparent;
+  background: linear-gradient(var(--noite), var(--noite)) padding-box, var(--grad-marca) border-box; }
+
+/* Vitrine do Anive: filetes e ação no gradiente, arte em cor cheia */
+.anille-vitrine::before, .anille-vitrine::after { height: 2px; background: var(--grad-marca); }
+.anille-titulo { font-weight: 700; }
+.anille-btn-pri { background: linear-gradient(100deg, #b414d6 0%, #6a1bff 48%, #3b5bff 100%); color: #fff; }
+@media (hover: hover) { .anille-btn-pri:hover { background: linear-gradient(100deg, #c41ddb 0%, #7a2bff 48%, #4b6bff 100%); } }
+.anive-beneficio-arte svg { filter: none; opacity: 1; }
+.anive-faixa-prioritaria { border-color: rgba(125, 216, 242, .4); }
+
+/* Celular: mesmo desenho, alvos de toque preservados */
+@media (max-width: 640px) {
+  .home-page .hero-title-home { font-size: clamp(2.75rem, 13.5vw, 3.6rem); }
+  .home-page .hero-section { background-size: 40px 40px; }
+  .home-page .hero-porta { min-height: 60px; }
+  .home-page .porta-prioritaria { min-height: 68px; }
+  .home-page .porta-secundaria { min-height: 56px; }
+  .home-page .button-dark { width: 100%; }
+}
+
+/* Movimento reduzido: sem giro, sem deslize */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-porta, .home-page .front-card, .home-page .process-card { transition: none; }
+  .home-page .hero-porta:hover, .home-page .front-card:hover, .home-page .process-card:hover { transform: none; }
+  .home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node, .bh-particle) { animation: none !important; }
+}
