@@ -45,3 +45,20 @@ test('foco visível, toque mínimo, celular e movimento reduzido', () => {
   assert.ok(bloco.includes('@media (prefers-reduced-motion: reduce)'));
   assert.ok(bloco.includes('animation: none !important'));
 });
+
+const aproxima = ler('../client/src/pages/Aproxima.tsx');
+
+test('aproxima e subpáginas na Noite, sem screenshot com marca antiga', () => {
+  assert.ok(bloco.includes('main .hero-section, main .subhero'));
+  assert.ok(bloco.includes('.lp-aproxima .aprox-plano-destaque'));
+  assert.ok(bloco.includes('.aprox-exemplo-anive'));
+  // O print do dono (30/12) vinha da imagem do exemplo: ela sai da página.
+  assert.ok(!aproxima.includes('cartao-exemplo'), 'screenshot antigo fora da /aproxima');
+  assert.ok(aproxima.includes('/assets/anive/anive-logo-branco.svg'));
+  assert.ok(aproxima.includes('Conheça o Anive'));
+  assert.ok(aproxima.includes('Demo de 30 min com a nossa equipe'));
+  assert.ok(aproxima.includes('garantia de 7 dias'));
+  for (const proibido of ['anille', 'Anille', 'teste grátis', 'Teste grátis', '14 dias', 'sem cartão']) {
+    assert.ok(!aproxima.includes(proibido), proibido);
+  }
+});
