@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowRight, ArrowUpRight, Check, ListChecks, MessageCircle, PackageCheck, QrCode, RefreshCw, Send, ShieldCheck, Smartphone, Truck, UserPlus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Globe, ListChecks, Mail, MapPin, MessageCircle, PackageCheck, Phone, QrCode, RefreshCw, Send, ShieldCheck, Smartphone, Truck, UserPlus } from "lucide-react";
 import { CheckLine, Footer, Header } from "@/components/MarketingLayout";
 import { trackLeadEvent, whatsappUrl } from "@/lib/leadIntegration";
 import { APROXIMA_AJUSTE, APROXIMA_EXEMPLO, APROXIMA_PLACAS, APROXIMA_PLACA_ADICIONAL, APROXIMA_PLACA_PRAZO, APROXIMA_PLANOS, comprarUrl, precoBRL, precoDe, useLinksVenda } from "@/lib/aproxima";
@@ -73,7 +73,31 @@ export default function Aproxima() {
             </div>
             <figure className="aprox-visual" aria-label="Exemplo de página aberta no celular">
               <div className="aprox-celular">
-                <img src="/assets/aproxima/cartao-exemplo.webp" width={780} height={1840} alt="Página de contato da Valentis Solutions aberta no celular, com botões de salvar contato, WhatsApp e serviços" />
+                {/* Exemplo vivo (30/12): substitui o screenshot antigo, que ainda
+                    mostrava a marca anterior e oferta vencida. Texto e logos
+                    oficiais no HTML, sem imagem para envelhecer. */}
+                <div className="aprox-exemplo">
+                  <div className="aprox-exemplo-cartao">
+                    <img className="aprox-exemplo-valentis" src="/assets/marca/valentis-solutions-escuro.svg" width={939} height={441} alt="Valentis Solutions" />
+                    <p>Atrair, organizar e personalizar. Tráfego pago, Sistema Anive e sistemas sob medida, de Maringá para todo o Brasil.</p>
+                    <span className="aprox-exemplo-local"><MapPin size={14} aria-hidden="true" /> Maringá, PR</span>
+                    <span className="aprox-exemplo-salvar"><UserPlus size={18} aria-hidden="true" /> Salvar contato</span>
+                  </div>
+                  <span className="aprox-exemplo-wa"><MessageCircle size={18} aria-hidden="true" /> Chamar no WhatsApp</span>
+                  <div className="aprox-exemplo-dupla">
+                    <span><Phone size={16} aria-hidden="true" /> Ligar</span>
+                    <span><Mail size={16} aria-hidden="true" /> E-mail</span>
+                  </div>
+                  <span className="aprox-exemplo-site"><Globe size={16} aria-hidden="true" /> Site</span>
+                  <div className="aprox-exemplo-anive">
+                    <img src="/assets/anive/anive-logo-branco.svg" width={808} height={280} alt="Anive" />
+                    <p className="aprox-exemplo-rotulo">Conheça o Anive</p>
+                    <strong>Gestão por nicho: Box, Imob e OSC.</strong>
+                    <p>Boxes de CrossFit e HYROX e Pilates, imobiliárias (vendas e locação) e organizações sociais, com famílias e atendidos.</p>
+                    <span className="aprox-exemplo-selo">Demo de 30 min com a nossa equipe · garantia de 7 dias</span>
+                    <a href="https://anive.sovalentis.com">Conhecer o Anive <ArrowUpRight size={16} aria-hidden="true" /></a>
+                  </div>
+                </div>
               </div>
               <div className="aprox-adesivo" aria-hidden="true"><span className="aprox-ondas" /><Smartphone size={18} /></div>
               <figcaption>Exemplo real: a página da Valentis Solutions.</figcaption>

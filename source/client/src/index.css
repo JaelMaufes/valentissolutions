@@ -803,3 +803,333 @@ main > section:not(:first-child):not(.anille-vitrine):not(.cta-section):not(.ani
   .home-page .hero-porta:hover, .home-page .front-card:hover, .anille-btn:hover, .anive-box-faixa:hover { transform: none; }
   .home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node, .bh-particle) { animation: none !important; }
 }
+
+/* =====================================================================
+   Visual moderno e futurista (30/12, pedido do dono): a Home entra na
+   Noite #061029 sólida (nunca arroxeada), com o gradiente da marca
+   magenta → violeta → azul → ciano só como acento (título, filetes,
+   ícones e ação principal). Superfícies sólidas, sem fundo translúcido;
+   tipografia Outfit forte, respiro e movimento curto e contido.
+   Escopo: .home-page e a vitrine do Anive; topo e rodapé sólidos em todo
+   o site. Sem asset, fonte ou dependência nova, sem captura de interface,
+   sem mudar texto, link, SEO ou oferta (demo de 30 min + garantia de 7
+   dias seguem como estão). Hierarquia Box > Imob > OSC preservada.
+   Contrastes medidos sobre a Noite: branco 18,9:1, texto #dbe3f4 14,6:1,
+   secundário #b9c4de 10,8:1, acento #7dd8f2 11,7:1.
+   ===================================================================== */
+:root {
+  --noite: #061029;
+  --noite-2: #08142f;
+  --noite-3: #0a1738;
+  --grad-marca: linear-gradient(100deg, #ff2fd2 0%, #6a1bff 42%, #3b5bff 72%, #00e5ff 100%);
+}
+
+/* Topo e rodapé: Noite sólida em todo o site, filete no gradiente da marca */
+.site-header, .site-header-rolou, .site-header-aberto { background: var(--noite); backdrop-filter: none; }
+.site-header::after { height: 2px; background: var(--grad-marca); opacity: 1; }
+footer { background: var(--noite) !important; border-top: 0 !important; box-shadow: inset 0 2px 0 0 #3b5bff; }
+
+/* Home na Noite */
+.home-page { background: var(--noite); color: #dbe3f4; }
+.home-page main .eyebrow, .home-page .lead-capture-heading .eyebrow { color: #7dd8f2; }
+.home-page .lead-form-card .eyebrow { color: #43507a; }
+.home-page .eyebrow-dot { background: var(--grad-marca); box-shadow: none; }
+.home-page .section-title { color: #fff; font-weight: 700; }
+.home-page .section-title .gradient-text, .home-page .hero-title-home .gradient-text {
+  background: var(--grad-marca); background-clip: text; -webkit-background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.home-page .section-lead { color: #b9c4de; }
+
+/* Hero: grade fina de fundo, título forte e portas sólidas */
+.home-page .hero-section {
+  background-color: var(--noite);
+  background-image:
+    linear-gradient(rgba(125, 216, 242, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 216, 242, .07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.home-page .hero-title-home { color: #fff; font-weight: 700; font-size: clamp(3.1rem, 6.4vw, 5.9rem); letter-spacing: -.05em; }
+.home-page .hero-lead { color: #dbe3f4; }
+.home-page .hero-escolha { color: #93a3c4; }
+.home-page .hero-porta { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); color: #fff; min-height: 60px; }
+.home-page .hero-porta small { color: #b9c4de; }
+.home-page .porta-prioritaria { min-height: 72px; border-color: rgba(125, 216, 242, .45); }
+.home-page .porta-secundaria { min-height: 56px; background: var(--noite-2); color: #dbe3f4; }
+.home-page .porta-box > svg:first-child { color: #00e5ff; }
+.home-page .porta-imob > svg:first-child { color: #ff5ce8; }
+.home-page .porta-osc > svg:first-child { color: #a99bff; }
+.home-page .porta-prioritaria > svg:last-child { color: #7dd8f2; }
+.home-page .hero-diag { color: #b9c4de; }
+.home-page .hero-diag a { color: #7dd8f2; }
+@media (hover: hover) {
+  .home-page .hero-porta:hover { border-color: #00e5ff; box-shadow: 0 14px 30px -20px rgba(0, 229, 255, .55); }
+}
+.home-page .hero-porta:focus-visible, .home-page .front-card:focus-visible, .home-page .hero-diag a:focus-visible {
+  outline: 3px solid #00e5ff; outline-offset: 3px;
+}
+
+/* Órbita da marca: anéis e partículas presentes, giro calmo */
+.home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node) { animation-duration: 120s; }
+.home-page .bh-orbitas .bh-particle { opacity: .85; box-shadow: 0 0 12px rgba(0, 229, 255, .65); }
+.home-page .bh-orbitas .bh-orb-int { background: radial-gradient(circle, rgba(10, 23, 56, .9), rgba(6, 16, 41, .25) 72%); border-color: rgba(125, 216, 242, .35); }
+.home-page .bh-orbitas .bh-orb-ext { border-color: rgba(255, 47, 210, .32); }
+.home-page .bh-node { background: #fff; border-color: #fff; }
+
+/* Frentes, processo e encaixe: superfícies sólidas sobre a Noite */
+.home-page #frentes, .home-page #processo, .home-page main > section:has(.fit-grid) { background: var(--noite-2); }
+.home-page .front-card { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); color: #dbe3f4; }
+.home-page .front-card h3 { color: #fff; font-family: "Outfit", "DM Sans", sans-serif; font-weight: 700; }
+.home-page .front-eyebrow { color: #7dd8f2; }
+.home-page .front-description { color: #b9c4de; }
+.home-page .front-icon { background: var(--noite); color: #00e5ff; box-shadow: none; border: 1px solid rgba(125, 216, 242, .4); }
+.home-page .front-arrow, .home-page .front-link { color: #7dd8f2; }
+.home-page .front-card-anille { background: var(--noite); border: 1.5px solid transparent;
+  background: linear-gradient(var(--noite), var(--noite)) padding-box, var(--grad-marca) border-box; }
+.home-page .front-card-anille .front-icon { background: var(--grad-marca); color: #fff; border: 0; }
+@media (hover: hover) {
+  .home-page .front-card:hover { border-color: rgba(0, 229, 255, .6); box-shadow: 0 18px 36px -26px rgba(0, 229, 255, .6); }
+}
+.home-page .process-grid { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .14); }
+.home-page .process-card { background: var(--noite-3); }
+.home-page .process-card:hover { background: #0d1d45; }
+.home-page .process-index { color: #7dd8f2; }
+.home-page .process-icon { background: var(--noite); color: #00e5ff; border: 1px solid rgba(125, 216, 242, .4); }
+.home-page .process-card h3 { color: #fff; }
+.home-page .process-card p { color: #b9c4de; }
+.home-page .fit-card { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); }
+.home-page .fit-card svg { color: #00e5ff; }
+.home-page .fit-card h3 { color: #fff; }
+.home-page .fit-card p { color: #b9c4de; }
+.home-page .button-dark { background: var(--grad-marca); color: #fff; box-shadow: 0 14px 30px -16px rgba(106, 27, 255, .8); min-height: 52px; }
+
+/* Faixa de confiança e chamada final */
+.home-page .trust-strip { background: var(--noite); border-block: 1px solid rgba(255, 255, 255, .12); }
+.home-page .trust-number { color: #00e5ff; }
+.home-page .trust-text { color: #b9c4de; }
+.home-page .cta-section { background: var(--noite); box-shadow: inset 0 2px 0 0 #6a1bff; }
+.home-page .cta-section .text-white\/70 { color: #b9c4de; }
+
+/* Captação: seção na Noite, formulário em superfície branca sólida */
+.home-page .lead-capture-section { background: var(--noite-2); }
+.home-page .lead-form-card { background: #fff; border-color: #fff; }
+.home-page .lead-whatsapp-card { background: var(--noite); border: 1.5px solid transparent;
+  background: linear-gradient(var(--noite), var(--noite)) padding-box, var(--grad-marca) border-box; }
+
+/* Vitrine do Anive: filetes e ação no gradiente, arte em cor cheia */
+.anille-vitrine::before, .anille-vitrine::after { height: 2px; background: var(--grad-marca); }
+.anille-titulo { font-weight: 700; }
+.anille-btn-pri { background: linear-gradient(100deg, #b414d6 0%, #6a1bff 48%, #3b5bff 100%); color: #fff; }
+@media (hover: hover) { .anille-btn-pri:hover { background: linear-gradient(100deg, #c41ddb 0%, #7a2bff 48%, #4b6bff 100%); } }
+.anive-beneficio-arte svg { filter: none; opacity: 1; }
+.anive-faixa-prioritaria { border-color: rgba(125, 216, 242, .4); }
+
+/* Celular: mesmo desenho, alvos de toque preservados */
+@media (max-width: 640px) {
+  .home-page .hero-title-home { font-size: clamp(2.75rem, 13.5vw, 3.6rem); }
+  .home-page .hero-section { background-size: 40px 40px; }
+  .home-page .hero-porta { min-height: 60px; }
+  .home-page .porta-prioritaria { min-height: 68px; }
+  .home-page .porta-secundaria { min-height: 56px; }
+  .home-page .button-dark { width: 100%; }
+}
+
+/* Movimento reduzido: sem giro, sem deslize */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-porta, .home-page .front-card, .home-page .process-card { transition: none; }
+  .home-page .hero-porta:hover, .home-page .front-card:hover, .home-page .process-card:hover { transform: none; }
+  .home-page .bh-orbitas .bh-orbit, .home-page .bh-orbitas :is(.bh-anille, .bh-box, .bh-aproxima, .bh-node, .bh-particle) { animation: none !important; }
+}
+
+/* =====================================================================
+   Correção 30/12 (print do dono): o visual futurista chega à /aproxima
+   e às demais subpáginas, que ainda estavam no claro arroxeado.
+   Noite #061029 sólida (nunca arroxeada), gradiente da marca só como
+   acento, superfícies sólidas sem translúcido/blur, Outfit forte.
+   O exemplo do cartão vira mock vivo no HTML (logo oficial, sem
+   screenshot): some a imagem antiga com a marca anterior e a oferta
+   vencida; entra demo de 30 min com a nossa equipe + garantia de 7 dias.
+   Formulário de captação e diagnóstico seguem em superfície branca
+   sólida (leitura e preenchimento), como na Home.
+   ===================================================================== */
+body { background: var(--noite); }
+main { background: var(--noite); color: #dbe3f4; }
+
+/* Heróis das subpáginas: Noite com grade fina, sem orbes translúcidos */
+main .hero-section, main .subhero {
+  background-color: var(--noite);
+  background-image:
+    linear-gradient(rgba(125, 216, 242, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 216, 242, .07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+main .hero-orb { display: none; }
+main .image-subhero::before { opacity: .18 !important; }
+main .image-subhero::after { background: linear-gradient(90deg, rgba(6, 16, 41, .94) 0%, rgba(6, 16, 41, .78) 48%, rgba(6, 16, 41, .45) 100%) !important; }
+main .display-title, main .section-title {
+  color: #fff; font-family: "Outfit", "DM Sans", sans-serif; font-weight: 700; text-shadow: none;
+}
+main .display-title .gradient-text, main .section-title .gradient-text, main .gradient-text {
+  background: var(--grad-marca); background-clip: text; -webkit-background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent; text-shadow: none;
+}
+main .hero-copy, main .section-lead { color: #b9c4de; }
+main .eyebrow { color: #7dd8f2; }
+main .eyebrow-dot { background: var(--grad-marca); box-shadow: none; }
+main .lead-form-card .eyebrow, main .diagnostic-shell .eyebrow, main .result-shell .eyebrow { color: #43507a; }
+
+/* Seções e superfícies sólidas sobre a Noite */
+main .section-pad { background: var(--noite-2); }
+main .cta-section { background: var(--noite); box-shadow: inset 0 2px 0 0 #6a1bff; }
+main :is(.process-card, .fit-card, .service-card, .system-card, .plan-card, .plan-page-card,
+  .addon-card, .mini-callout, .principle-card, .path-step, .sprint-offer, .sprint-list,
+  .aprox-plano, .aprox-entrega, .info-box, .result-grid div) {
+  background: var(--noite-3); border-color: rgba(255, 255, 255, .16); color: #dbe3f4; box-shadow: none;
+}
+main .process-grid { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .14); }
+main :is(.process-card, .fit-card, .service-card, .system-card, .plan-card, .plan-page-card,
+  .addon-card, .mini-callout, .principle-card, .path-step, .aprox-plano, .aprox-entrega, .info-box)
+  :is(h2, h3, h4, strong, dt) { color: #fff; }
+main :is(.process-card, .fit-card, .service-card, .system-card, .plan-card, .plan-page-card,
+  .addon-card, .mini-callout, .principle-card, .path-step, .aprox-plano, .aprox-entrega, .info-box)
+  :is(p, span, dd, li) { color: #b9c4de; }
+main :is(.process-icon, .service-icon, .system-icon, .principle-icon, .path-icon, .result-icon) {
+  background: var(--noite); color: #00e5ff; border: 1px solid rgba(125, 216, 242, .4);
+}
+main .process-index { color: #7dd8f2; }
+main .system-module { background: var(--noite-2); border-color: rgba(255, 255, 255, .16); color: #dbe3f4; }
+main .system-module svg, main .fit-card svg, main .mini-callout svg, main .info-box svg { color: #00e5ff; }
+main .system-quote { border-top-color: rgba(255, 255, 255, .16); }
+main .system-quote span { color: #93a3c4; }
+main .system-quote strong { color: #fff; }
+main .plan-tag, main .path-label { color: #7dd8f2; }
+main .plan-badge, main .addon-type { background: var(--noite); color: #7dd8f2; border: 1px solid rgba(125, 216, 242, .4); }
+main .plan-big-price, main .aprox-preco strong { color: #fff; }
+main .plan-period, main .aprox-preco span, main .aprox-resumo { color: #93a3c4; }
+main .addon-price { color: #7dd8f2; border-top-color: rgba(255, 255, 255, .16); }
+
+/* Textos utilitários escuros das subpáginas sobre a Noite */
+main :is(.text-\[\#5b6273\], .text-\[\#495061\], .text-\[\#565d6d\], .text-\[\#646b7a\],
+  .text-\[\#716d80\], .text-\[\#686e7c\], .text-\[\#5e6471\], .text-\[\#4f5666\],
+  .text-\[\#716b7d\], .text-\[\#8a8394\], .text-\[\#8c849c\]) { color: #b9c4de; }
+main :is(.text-\[\#262e40\], .text-\[\#36415c\], .text-\[\#454d60\]) { color: #fff; }
+main :is(.text-\[\#315EFA\], .text-\[\#6A19F9\], .text-\[\#6b4ac7\]) { color: #7dd8f2; }
+main .lead-form-card :is(.text-\[\#5b6273\], .text-\[\#495061\]) { color: #495061; }
+main :is(.bg-\[\#f8f5ff\], .bg-\[\#f8f6fc\], .bg-\[\#faf8ff\], .bg-\[\#eee9ff\]) {
+  background: var(--noite-3); border-color: rgba(255, 255, 255, .16);
+}
+main details { background: var(--noite-3) !important; border-color: rgba(255, 255, 255, .16) !important; }
+main details summary { color: #fff !important; min-height: 44px; }
+main details p { color: #b9c4de !important; }
+main .legal-document h2 { color: #fff; }
+main .legal-document p { color: #b9c4de; }
+main .legal-document a { color: #7dd8f2; }
+main .legal-note { background: var(--noite-3); border-color: rgba(255, 255, 255, .16); }
+main .legal-note p { color: #b9c4de; }
+main .legal-hero-icon { background: var(--noite-3); border-color: rgba(255, 255, 255, .2); color: #00e5ff; box-shadow: none; }
+
+/* Botões: ação principal no gradiente da marca, secundária sólida */
+main .button { min-height: 52px; }
+main .button-primary { background: linear-gradient(100deg, #b414d6 0%, #6a1bff 48%, #3b5bff 100%); color: #fff; box-shadow: 0 14px 30px -16px rgba(106, 27, 255, .8); }
+main .button-secondary { background: var(--noite-3); border: 1px solid rgba(255, 255, 255, .32); color: #fff; }
+main .button-dark { background: var(--grad-marca); color: #fff; }
+main .lead-form-card .button-secondary, main .diagnostic-shell .button-secondary { background: #fff; border-color: #dcd6eb; color: #4b556c; }
+main :is(a, button, summary):focus-visible { outline: 3px solid #00e5ff; outline-offset: 3px; }
+@media (hover: hover) {
+  main :is(.process-card, .fit-card, .service-card, .system-card, .addon-card, .aprox-plano):hover {
+    border-color: rgba(0, 229, 255, .55); transform: translateY(-2px);
+  }
+  main .button-secondary:hover { border-color: #00e5ff; }
+}
+
+/* Captação e diagnóstico: seção na Noite, formulário branco sólido */
+main .lead-capture-section { background: var(--noite-2); }
+main .lead-form-card { background: #fff; border-color: #fff; }
+main .lead-whatsapp-card {
+  background: linear-gradient(var(--noite), var(--noite)) padding-box, var(--grad-marca) border-box;
+  border: 1.5px solid transparent;
+}
+
+/* Aproxima: garantias, compatibilidade, planos e placa na Noite */
+.lp-aproxima .aprox-garantias { color: #dbe3f4; }
+.lp-aproxima .aprox-garantias svg { color: #00e5ff; }
+.lp-aproxima .aprox-visual figcaption, .lp-aproxima .aprox-placa-arte figcaption { color: #93a3c4; }
+.lp-aproxima .aprox-plano-destaque {
+  background: linear-gradient(var(--noite-3), var(--noite-3)) padding-box, var(--grad-marca) border-box;
+  border: 1.5px solid transparent;
+}
+.lp-aproxima .aprox-selo { background: #fff; color: var(--noite); }
+.lp-aproxima .aprox-compat > div { border-bottom-color: rgba(255, 255, 255, .16); }
+.lp-aproxima .aprox-compat dt { color: #fff; }
+.lp-aproxima .aprox-compat dd, .lp-aproxima .aprox-placa-extra { color: #b9c4de; }
+.lp-aproxima .aprox-entrega li > svg { color: #00e5ff; }
+.lp-aproxima .aprox-comprar { min-height: 52px; }
+.lp-aproxima .aprox-placa-arte img { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .2); }
+
+/* Exemplo vivo do cartão no celular (substitui o screenshot antigo) */
+.aprox-celular { aspect-ratio: auto; }
+.aprox-exemplo { display: grid; gap: .65rem; padding: .8rem; background: var(--noite); color: #dbe3f4; text-align: left; }
+.aprox-exemplo-cartao, .aprox-exemplo-anive {
+  border: 1.5px solid transparent; border-radius: 1.1rem; padding: 1rem;
+  background: linear-gradient(var(--noite-2), var(--noite-2)) padding-box, var(--grad-marca) border-box;
+}
+.aprox-exemplo-valentis { display: block; width: 72%; height: auto; margin-inline: auto; }
+.aprox-exemplo-cartao p { margin-top: .7rem; font-size: .82rem; line-height: 1.55; color: #b9c4de; text-align: center; }
+.aprox-exemplo-local {
+  display: flex; align-items: center; justify-content: center; gap: .35rem; width: max-content;
+  margin: .7rem auto 0; padding: .35rem .8rem; border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff;
+}
+.aprox-exemplo-salvar {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px;
+  margin-top: .8rem; border-radius: .9rem; background: linear-gradient(100deg, #3b5bff, #b414d6);
+  color: #fff; font-weight: 800;
+}
+.aprox-exemplo-wa {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px;
+  border-radius: .9rem; background: #fff; color: var(--noite); font-weight: 800;
+}
+.aprox-exemplo-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.aprox-exemplo-dupla span, .aprox-exemplo-site {
+  display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 .9rem;
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: .9rem; background: var(--noite-3);
+  color: #fff; font-weight: 700; font-size: .88rem;
+}
+.aprox-exemplo-dupla svg, .aprox-exemplo-site svg { color: #00e5ff; flex: none; }
+.aprox-exemplo-anive img { display: block; height: 34px; width: auto; }
+.aprox-exemplo-rotulo {
+  margin-top: .8rem; font-family: "Noto Serif", Georgia, serif; font-size: .72rem;
+  letter-spacing: .28em; text-transform: uppercase; color: #7dd8f2;
+}
+.aprox-exemplo-anive strong {
+  display: block; margin-top: .45rem; font-family: "Outfit", "DM Sans", sans-serif;
+  font-size: 1.35rem; line-height: 1.15; letter-spacing: -.03em; color: #fff;
+}
+.aprox-exemplo-anive p:not(.aprox-exemplo-rotulo) { margin-top: .55rem; font-size: .86rem; line-height: 1.55; color: #b9c4de; }
+.aprox-exemplo-selo {
+  display: inline-block; margin-top: .8rem; padding: .4rem .75rem; border-radius: 999px;
+  background: var(--noite); border: 1px solid rgba(0, 229, 255, .45); color: #7dd8f2;
+  font-size: .76rem; font-weight: 700; line-height: 1.4;
+}
+.aprox-exemplo-anive a {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px;
+  margin-top: .9rem; border-radius: 999px; color: #fff; font-weight: 800;
+  background: linear-gradient(100deg, #b414d6 0%, #6a1bff 48%, #3b5bff 100%);
+}
+
+/* Celular: grade menor, alvos de toque preservados */
+@media (max-width: 640px) {
+  main .hero-section, main .subhero { background-size: 40px 40px; }
+  main .button { width: 100%; }
+  main .lead-form-card .button, main .diagnostic-shell .button { width: auto; }
+  .aprox-exemplo { padding: .65rem; }
+}
+
+/* Movimento reduzido: sem onda, sem deslize */
+@media (prefers-reduced-motion: reduce) {
+  .aprox-ondas { animation: none !important; }
+  main :is(.process-card, .fit-card, .service-card, .system-card, .addon-card, .aprox-plano, .button) { transition: none; }
+  main :is(.process-card, .fit-card, .service-card, .system-card, .addon-card, .aprox-plano):hover { transform: none; }
+}
