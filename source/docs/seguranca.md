@@ -25,61 +25,95 @@ item nas três superfícies, com veredito e evidência.
    cabeçalhos de segurança é o Cloudflare Pages, na migração decidida em
    novembro e ainda pendente. Hoje o que protege no ar é a CSP parcial em
    `<meta>` do `index.html`, o anti-moldura e o HTTPS do Pages.
-2. **Contrato do painel ainda não fechado**: o endpoint que recebe o
-   evento assinado é da frente do `vs-painel`.
-3. **Segredo não cadastrado**: `HONEYTOKEN_HMAC_SECRET` só entra como
-   variável de ambiente no Cloudflare, pelo dono. Nunca no repo nem no chat.
+2. **Mapa de iscas vazio**: `MAPA_ISCAS` na função nasce `{}` de propósito.
+   Nenhum `isca_id` real entra no repo sem o dono criar a isca no painel
+   (Plataforma > Segurança, superfície `site`) e anotar o UUID no mapa,
+   num PR próprio.
+3. **Segredo não cadastrado**: `HONEYTOKEN_HMAC_SITE` só entra como
+   variável de ambiente no Cloudflare Pages (e como secret homônimo no
+   Supabase, mesmo valor), pelo dono. Nunca no repo nem no chat.
 
-Sem os três, a função responde 404 e não faz nenhuma chamada externa.
-Mesclado ≠ publicado ≠ alerta funcionando.
+Sem os três, a função responde 404 e não faz nenhuma chamada externa
+(falha fechada). Mesclado ≠ publicado ≠ alerta funcionando.
 
-## Contrato do evento (mesmo nas três superfícies)
+## Contrato do evento (canônico v1, 26/12/2026; este site é a superfície `site`)
 
-Variáveis de ambiente do Cloudflare Pages:
+O receptor é a Edge Function do `vs-painel`. O token da isca **não** vem
+para o site; quem autentica o evento é a assinatura HMAC. Variáveis de
+ambiente do Cloudflare Pages:
 
 | Variável | Valor |
 | --- | --- |
-| `HONEYTOKEN_ENABLED` | ausente ou `"false"` = desligado; `"true"` liga |
-| `HONEYTOKEN_ENDPOINT` | URL HTTPS do endpoint do painel |
-| `HONEYTOKEN_HMAC_SECRET` | segredo de ambiente (só o dono cadastra) |
-| `HONEYTOKEN_SURFACE` | opcional; padrão `"valentissolutions"` (cartões: `"cartoes"`) |
+| `SUPABASE_URL` | origem HTTPS do projeto Supabase (sem caminho/query; não é segredo) |
+| `HONEYTOKEN_HMAC_SITE` | segredo da superfície `site` (só o dono cadastra; mesmo valor do secret homônimo no Supabase) |
 
-Ligado, cada sondagem gera 1 POST JSON via `waitUntil` (1 tentativa,
-timeout curto, dedupe/cooldown em memória por rota+IP):
+Ligado (segredo + `SUPABASE_URL` válida + `isca_id` no mapa para o
+caminho sondado), cada sondagem gera 1 POST via `waitUntil` (1 tentativa,
+timeout curto, sem cooldown — sequência de sondagens é sinal, quem limita
+e deduplica é o receptor) para
+`POST {SUPABASE_URL}/functions/v1/honeytoken/evento`, com cabeçalhos:
+
+- `content-type: application/json`
+- `x-anive-timestamp`: segundos Unix do envio
+- `x-anive-nonce`: 16–64 caracteres `[A-Za-z0-9_-]`, único por envio
+- `x-anive-kid`: `atual`
+- `x-anive-signature`: HMAC-SHA256 em hex minúsculo de
+  `"{timestamp}.{nonce}.{corpo bruto}"` com `HONEYTOKEN_HMAC_SITE`
+
+Corpo JSON fechado (campo extra = evento recusado em silêncio pelo
+receptor):
 
 ```json
-{"version":1,"type":"honeytoken.route_probe","surface":"valentissolutions","route":"/.env","method":"GET","ts":"<ISO>","request_id":"<uuid>","ip":"<só servidor→servidor, evidência privada>","user_agent":"<truncado>","referer_host":"<só host ou null>","country":"<cf.country ou null>"}
+{"versao":1,"evento_id":"<uuid gerado pela função>","superficie":"site","isca_id":"<uuid do mapa>","caminho":"/.env","metodo":"GET","ip":"<só cf-connecting-ip>","user_agent":"<até 300 caracteres>","pais":"BR","asn":"AS12345"}
 ```
 
-Cabeçalhos: `Content-Type: application/json`,
-`X-Anive-Event: honeytoken.route_probe`, `X-Anive-Timestamp: <unix>` e
-`X-Anive-Signature: sha256=<hex HMAC-SHA256(segredo, timestamp + "." + corpo)>`.
+Regras: `caminho` sem query string, até 200 caracteres, começa com `/`
+(sondagem sob `/wp-admin/` usa a isca de `/wp-admin` e mantém o caminho
+sondado); `metodo` só `GET`, `HEAD` ou `POST`; `ip`/`pais`/`asn` só se a
+borda Cloudflare já trouxer (`cf-connecting-ip`, `cf-ipcountry`, ASN do
+`request.cf`) — nunca `x-forwarded-for` e nunca consulta a terceiro para
+enriquecer. Nenhum cookie, nenhum corpo do visitante, nenhum dado de
+cliente. A resposta ao visitante é **sempre o mesmo 404 inocente**, com a
+isca ligada ou desligada, o evento aceito ou não.
+
+As variáveis do formato antigo (`HONEYTOKEN_ENABLED`,
+`HONEYTOKEN_ENDPOINT`, `HONEYTOKEN_HMAC_SECRET`, `HONEYTOKEN_SURFACE`)
+não existem mais e não ligam nada.
 
 Sem canary token de terceiro, sem hack-back, sem publicar identidade a
 partir de IP: a evidência é privada, para bloqueio e denúncia.
 
-## Ponto de ligação (quando a migração acontecer)
+## Ponto de ligação (só depois da migração para o Cloudflare Pages)
 
 1. Confirmar no Cloudflare Pages que a **raiz do projeto é `source/`**
    (build em `source/`, saída `dist/public`): é aí que `functions/` é
    descoberto. Se a raiz estiver na raiz do repositório, mover
    `source/functions/` para `functions/` na raiz antes de ligar.
-2. Cadastrar as variáveis acima no projeto (produção), com o segredo
-   combinado com o painel.
-3. Só então `HONEYTOKEN_ENABLED=true` e sondar uma rota-isca para ver o
-   alerta chegar no painel/e-mail. Antes disso, nada de beacon no cliente
-   como substituto: seria forjável.
+2. O dono gera um segredo aleatório longo e cadastra o mesmo valor como
+   secret `HONEYTOKEN_HMAC_SITE` no Supabase e como variável de ambiente
+   `HONEYTOKEN_HMAC_SITE` no projeto Pages (produção), junto de
+   `SUPABASE_URL`.
+3. O dono cria uma isca de teste da superfície `site` em Plataforma >
+   Segurança e o `isca_id` dela entra no `MAPA_ISCAS` (PR próprio, um
+   caminho-sonda só). Publicar e tocar o caminho uma vez: esperado 404 no
+   navegador e evento baixo no painel, sem e-mail. Revogar a isca de
+   teste.
+4. Só então ligar os caminhos-sonda reais onde usuário legítimo não
+   chega, um `isca_id` por colocação. Antes disso, nada de beacon no
+   cliente como substituto: seria forjável.
+
+Rotação do segredo: cadastrar o novo como `HONEYTOKEN_HMAC_SITE_ANTERIOR`
+no Supabase só durante a troca (o receptor aceita atual e anterior),
+trocar no Pages, conferir um toque controlado e remover o anterior.
 
 ## Cartões (`c.sovalentis.com`)
 
-Projeto Cloudflare separado, já no ar com `_headers` próprio. Cabe a
-mesma função, mas o lugar certo depende da raiz configurada naquele
-projeto (se for `source/cartoes/publico`, a função iria em
-`publico/functions/` + `_routes.json` na saída; o `gerar.py` só escreve
-`publico/<slug>/`, não sobrescreveria). Como a raiz não foi confirmada,
-neste passo os cartões ganham só o `security.txt`; a função entra quando
-o dono confirmar a configuração do projeto e o contrato do painel
-fechar, com `HONEYTOKEN_SURFACE=cartoes`.
+Projeto Cloudflare separado, já no ar com `_headers` próprio, e por ora só
+com o `security.txt`. A superfície do contrato é fixa (`site`) e o mapa é
+deste projeto: ligar isca nos cartões exige decisão do dono sobre mapa e
+colocação próprios naquele projeto (a raiz configurada lá não foi
+confirmada) — não reaproveitar o segredo nem o mapa do apex sem essa
+decisão.
 
 ## Testes
 
@@ -87,3 +121,7 @@ fechar, com `HONEYTOKEN_SURFACE=cartoes`.
 cd source
 node --test tests/honeytoken.test.mjs tests/seguranca-site.test.mjs tests/headers.test.mjs
 ```
+
+Os testes da isca incluem vetor fixo de assinatura (segredo, `isca_id`,
+`evento_id` e nonce fictícios), falha fechada sem segredo/`SUPABASE_URL`/
+mapa e o 404 inocente idêntico ligado ou desligado.

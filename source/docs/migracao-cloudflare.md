@@ -28,7 +28,7 @@ Wix, cuja zona fica intacta.
 | Build command | `pnpm install --frozen-lockfile && pnpm build` |
 | Build output directory | `dist/public` |
 | Variáveis | `NODE_VERSION=22`; `VITE_STATIC_FORMS_API_KEY` (mesmo valor do StaticForms; sem ela o formulário morre em silêncio) |
-| Isca | não cadastrar `HONEYTOKEN_*` na migração: ausentes = desligada |
+| Isca | não cadastrar `HONEYTOKEN_HMAC_SITE`/`SUPABASE_URL` na migração e manter o `MAPA_ISCAS` vazio: ausentes = desligada; ativação só depois, pelo passo a passo de `source/docs/seguranca.md` |
 | Custom domain | `sovalentis.com`, só depois da zona ativa |
 | www | Bulk Redirect `www → apex` 301 + A `www` `192.0.2.1` Proxied. Não anexar www como custom domain e não usar `_redirects` pra domínio (regra com hostname é ignorada) |
 
