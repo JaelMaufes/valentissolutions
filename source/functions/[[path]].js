@@ -6,9 +6,10 @@
 // homônimo no Supabase). O token da isca nunca vem para o site; aqui só fica
 // o mapa caminho-sonda -> isca_id (UUID, não é segredo).
 //
-// DESLIGADO por padrão, falha fechada: o mapa nasce VAZIO e, sem segredo,
-// sem SUPABASE_URL válida ou sem isca_id para o caminho sondado, esta função
-// só responde o 404 inocente e não faz nenhuma chamada externa. No GitHub
+// DESLIGADO por padrão, falha fechada: o mapa tem um único caminho-sonda
+// (/.env) e, sem segredo, sem SUPABASE_URL válida ou sem isca_id para o
+// caminho sondado, esta função só responde o 404 inocente e não faz
+// nenhuma chamada externa. O mapa sozinho não liga nada. No GitHub
 // Pages (publicação atual do apex) ela nem existe: Pages é estático, sem
 // função de servidor. Ela só passa a rodar depois da migração para o
 // Cloudflare Pages, com a raiz do projeto em source/ (functions/ fica na
@@ -44,11 +45,13 @@ export const ROTAS_ISCA = [
 ];
 
 // Mapa caminho-sonda -> isca_id (UUID da isca criada em Plataforma >
-// Segurança, superfície "site"). Nasce vazio de propósito: nenhum isca_id
-// real entra aqui sem o dono criar a isca no painel e anotar o UUID neste
-// mapa, num PR próprio, depois da migração para o Cloudflare Pages.
-// Exemplo de formato (fictício, não usar): { "/.env": "<uuid-da-isca>" }.
-export const MAPA_ISCAS = Object.freeze({});
+// Segurança, superfície "site", rótulo "Site oficial — link interno").
+// Um caminho só, de propósito: o mesmo UUID não é reaproveitado em outro
+// caminho-sonda, e nenhum link público convida para ele. Os demais
+// caminhos reconhecidos seguem respondendo só o 404 inocente, sem emissão.
+// Continua desligado até a migração para o Cloudflare Pages e o cadastro
+// de SUPABASE_URL/HONEYTOKEN_HMAC_SITE pelo dono (fora do repo).
+export const MAPA_ISCAS = Object.freeze({ "/.env": "46a0e25e-bb27-41a6-a66b-22f8c14e886a" });
 
 const TIMEOUT_MS = 2500;
 const METODOS_ACEITOS = new Set(["GET", "HEAD", "POST"]);

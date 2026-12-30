@@ -67,11 +67,35 @@ test('_routes.json cobre exatamente as rotas da função', () => {
   assert.deepEqual(incluidas, esperadas);
 });
 
-test('mapa nasce vazio: mesmo com segredo e SUPABASE_URL, 404 e zero chamada', async () => {
-  assert.deepEqual(MAPA_ISCAS, {});
-  const { resposta, chamadas } = await sondar('/.env', ENV_LIGADO);
-  assert.equal(resposta.status, 404);
-  assert.equal(chamadas.length, 0);
+const ISCA_SITE = '46a0e25e-bb27-41a6-a66b-22f8c14e886a';
+
+test('mapa real: só /.env com o UUID exato da isca do site, congelado', () => {
+  assert.deepEqual(MAPA_ISCAS, { '/.env': ISCA_SITE });
+  assert.ok(Object.isFrozen(MAPA_ISCAS));
+});
+
+test('mapa real com envs fictícias: emite só em /.env, demais caminhos sem emissão', async () => {
+  const ligado = await sondar('/.env', ENV_LIGADO);
+  assert.equal(ligado.resposta.status, 404);
+  assert.equal(ligado.chamadas.length, 1);
+  const corpo = JSON.parse(ligado.chamadas[0].init.body);
+  assert.equal(corpo.isca_id, ISCA_SITE);
+  assert.equal(corpo.caminho, '/.env');
+  assert.equal(corpo.superficie, 'site');
+
+  for (const rota of [...ROTAS_ISCA.filter((r) => r !== '/.env'), '/wp-admin/users.php']) {
+    const { resposta, chamadas } = await sondar(rota, ENV_LIGADO);
+    assert.equal(resposta.status, 404, rota);
+    assert.equal(chamadas.length, 0, rota);
+  }
+});
+
+test('mapa real sem envs: falha fechada em /.env, 404 e zero chamada', async () => {
+  for (const env of [{}, { SUPABASE_URL: ENV_LIGADO.SUPABASE_URL }, { HONEYTOKEN_HMAC_SITE: SEGREDO_TESTE }]) {
+    const { resposta, chamadas } = await sondar('/.env', env);
+    assert.equal(resposta.status, 404);
+    assert.equal(chamadas.length, 0, JSON.stringify(Object.keys(env)));
+  }
 });
 
 test('falha fechada: sem segredo, sem SUPABASE_URL válida ou sem isca no mapa', async () => {

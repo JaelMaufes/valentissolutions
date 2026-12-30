@@ -25,16 +25,19 @@ item nas três superfícies, com veredito e evidência.
    cabeçalhos de segurança é o Cloudflare Pages, na migração decidida em
    novembro e ainda pendente. Hoje o que protege no ar é a CSP parcial em
    `<meta>` do `index.html`, o anti-moldura e o HTTPS do Pages.
-2. **Mapa de iscas vazio**: `MAPA_ISCAS` na função nasce `{}` de propósito.
-   Nenhum `isca_id` real entra no repo sem o dono criar a isca no painel
-   (Plataforma > Segurança, superfície `site`) e anotar o UUID no mapa,
-   num PR próprio.
+2. **Mapa com um caminho só**: a isca da superfície `site` já foi criada
+   no painel (Plataforma > Segurança, rótulo “Site oficial — link
+   interno”) e `MAPA_ISCAS` mapeia só `/.env` para o `isca_id`
+   `46a0e25e-bb27-41a6-a66b-22f8c14e886a` (UUID não é segredo; o token da isca não vem para o site).
+   Nenhum outro caminho usa esse UUID e nenhum link público convida para
+   ele. O mapa sozinho não liga nada.
 3. **Segredo não cadastrado**: `HONEYTOKEN_HMAC_SITE` só entra como
    variável de ambiente no Cloudflare Pages (e como secret homônimo no
    Supabase, mesmo valor), pelo dono. Nunca no repo nem no chat.
 
-Sem os três, a função responde 404 e não faz nenhuma chamada externa
-(falha fechada). Mesclado ≠ publicado ≠ alerta funcionando.
+Enquanto faltar a migração ou o segredo/`SUPABASE_URL`, a função responde
+404 e não faz nenhuma chamada externa (falha fechada), inclusive em
+`/.env`. Mesclado ≠ publicado ≠ alerta funcionando.
 
 ## Contrato do evento (canônico v1, 26/12/2026; este site é a superfície `site`)
 
@@ -93,14 +96,15 @@ partir de IP: a evidência é privada, para bloqueio e denúncia.
    secret `HONEYTOKEN_HMAC_SITE` no Supabase e como variável de ambiente
    `HONEYTOKEN_HMAC_SITE` no projeto Pages (produção), junto de
    `SUPABASE_URL`.
-3. O dono cria uma isca de teste da superfície `site` em Plataforma >
-   Segurança e o `isca_id` dela entra no `MAPA_ISCAS` (PR próprio, um
-   caminho-sonda só). Publicar e tocar o caminho uma vez: esperado 404 no
-   navegador e evento baixo no painel, sem e-mail. Revogar a isca de
-   teste.
-4. Só então ligar os caminhos-sonda reais onde usuário legítimo não
-   chega, um `isca_id` por colocação. Antes disso, nada de beacon no
-   cliente como substituto: seria forjável.
+3. A isca da superfície `site` já existe no painel e já está mapeada em
+   `/.env` (item 2 acima) — não criar outra para este caminho. Depois do
+   deploy no Cloudflare Pages com as variáveis do passo 2, tocar `/.env`
+   uma vez de forma controlada: esperado 404 no navegador e o evento
+   correspondente no painel/e-mail conforme a severidade da isca.
+4. Só então avaliar outros caminhos-sonda onde usuário legítimo não
+   chega, um `isca_id` novo por colocação — nunca reaproveitar o UUID de
+   `/.env` em outro caminho. Antes disso, nada de beacon no cliente como
+   substituto: seria forjável.
 
 Rotação do segredo: cadastrar o novo como `HONEYTOKEN_HMAC_SITE_ANTERIOR`
 no Supabase só durante a troca (o receptor aceita atual e anterior),
@@ -123,5 +127,7 @@ node --test tests/honeytoken.test.mjs tests/seguranca-site.test.mjs tests/header
 ```
 
 Os testes da isca incluem vetor fixo de assinatura (segredo, `isca_id`,
-`evento_id` e nonce fictícios), falha fechada sem segredo/`SUPABASE_URL`/
-mapa e o 404 inocente idêntico ligado ou desligado.
+`evento_id` e nonce fictícios), a trava do mapa real (só `/.env` com o
+UUID acima emite, com variáveis fictícias; os demais caminhos não
+emitem), falha fechada sem segredo/`SUPABASE_URL` e o 404 inocente
+idêntico ligado ou desligado.
